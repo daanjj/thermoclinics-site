@@ -208,6 +208,9 @@ function main() {
   // Copy static assets straight into dist/ so dist/ is a complete, deployable site.
   copyDir(path.join(ROOT, "shared"), path.join(ROOT, "dist", "shared"));
   copyDir(path.join(ROOT, "images"), path.join(ROOT, "dist", "images"));
+  // public/ holds files that belong at the root of the site: _redirects
+  // (Cloudflare Pages redirects for old addresses) and 404.html.
+  copyDir(path.join(ROOT, "public"), path.join(ROOT, "dist"));
 
   // Copy only the photos of the instructors that are shown.
   for (const { folder, photo } of instructors) {

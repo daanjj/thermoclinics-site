@@ -1,0 +1,20 @@
+# Cloudflare Pages redirects: old addresses from the former WordPress site
+# forward permanently (301) to the matching section of the current page.
+# Format per line: <old address> <new address> 301
+# Each address is listed with and without the trailing slash.
+
+/inschrijven-thermo-clinic    /#praktisch  301
+/inschrijven-thermo-clinic/   /#praktisch  301
+/uitvoering                   /#clinic     301
+/uitvoering/                  /#clinic     301
+/waarom                       /#waarom     301
+/waarom/                      /#waarom     301
+/voor-wie                     /#voorwie    301
+/voor-wie/                    /#voorwie    301
+/contact                      /#praktisch  301
+/contact/                     /#praktisch  301
+/contact-2                    /#praktisch  301
+/contact-2/                   /#praktisch  301
+/testimonials                 /            301
+/testimonials/                /            301
+
