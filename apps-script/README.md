@@ -4,8 +4,9 @@ The website has two forms of its own:
 
 - **Waiting list** (below the agenda): name, email and an optional preferred location, for
   visitors who don't see a date that suits them.
-- **Group request** (below "Voor wie"): name, email and optionally club and number of
-  participants.
+- **Group request** (below "Voor wie"): name, email and optionally club, number of
+  participants and preferred location. The preferred location is the last column of the
+  Groepsaanvragen tab; in a tab made before it existed, the script adds its header itself.
 
 `WebForms.js` in this folder receives these submissions and adds them to the central Sheet,
 in the tabs **Wachtlijst** and **Groepsaanvragen**. For each group request,
@@ -74,8 +75,8 @@ The texts are in `WEBFORMS_CONFIRM_MAIL` at the top of `WebForms.js`, per form a
 change them there and redeploy (see above). In `WEBFORMS_CONFIRM`, set a form to `false` to
 stop sending its confirmation.
 
-- The email greets the visitor by first name and repeats what they filled in (preferred
-  location, or club and number of participants), but only values that look like a plain
+- The email greets the visitor by first name and repeats what they filled in (club, number of
+  participants, preferred location), but only values that look like a plain
   name, place or number. Anything with a dot, slash or @ (links, addresses) is left out, so
   nobody can use the forms to send their own text from our address. A club name such as
   "St. Jansloop" is therefore not repeated in the email; it is still stored in full in the

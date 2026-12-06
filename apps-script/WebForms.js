@@ -9,7 +9,9 @@
 //
 // One tab per form, created automatically on the first submission:
 //   - "Wachtlijst":       Tijdstip, Naam, E-mail, Voorkeurslocatie, Taal
-//   - "Groepsaanvragen":  Tijdstip, Naam, E-mail, Club of organisatie, Aantal deelnemers, Taal
+//   - "Groepsaanvragen":  Tijdstip, Naam, E-mail, Club of organisatie, Aantal deelnemers, Taal,
+//                         Voorkeurslocatie
+// A column added here later (always at the end) gets its header in an existing tab automatically.
 // Each group request sends an email to WEBFORMS_NOTIFY_EMAIL, from EMAIL_SENDER_ALIAS
 // when available; replying goes straight to the requester.
 // Everyone who submits a form gets a confirmation email in the page language (nl, en or fr),
@@ -28,7 +30,8 @@ const WEBFORMS = {
   },
   groep: {
     tab: 'Groepsaanvragen',
-    headers: ['Tijdstip', 'Naam', 'E-mail', 'Club of organisatie', 'Aantal deelnemers', 'Taal'],
+    headers: ['Tijdstip', 'Naam', 'E-mail', 'Club of organisatie', 'Aantal deelnemers', 'Taal',
+      'Voorkeurslocatie'],
   },
 };
 
@@ -49,7 +52,7 @@ const WEBFORMS_CONFIRM_MAIL = {
       helloAnon: 'Hoi,',
       body: 'Bedankt voor je aanvraag voor een ThermoClinic voor je groep. We nemen binnen een paar '
         + 'werkdagen contact met je op om datum, tijd en locatie af te stemmen.',
-      details: ['Club of organisatie: {club}', 'Aantal deelnemers: {count}'],
+      details: ['Club of organisatie: {club}', 'Aantal deelnemers: {count}', 'Voorkeurslocatie: {location}'],
       reply: 'Wil je alvast iets aanvullen, zoals een voorkeursdatum of plek? Beantwoord dan deze mail.',
       bye: 'Sportieve groet,\nThermoClinics',
     },
@@ -59,7 +62,7 @@ const WEBFORMS_CONFIRM_MAIL = {
       helloAnon: 'Hi,',
       body: 'Thanks for requesting a ThermoClinic for your group. We\'ll get in touch within a few '
         + 'working days to agree on a date, time and location.',
-      details: ['Club or organisation: {club}', 'Number of participants: {count}'],
+      details: ['Club or organisation: {club}', 'Number of participants: {count}', 'Preferred location: {location}'],
       reply: 'Anything to add, such as a preferred date or place? Just reply to this email.',
       bye: 'Kind regards,\nThermoClinics',
     },
@@ -69,7 +72,7 @@ const WEBFORMS_CONFIRM_MAIL = {
       helloAnon: 'Bonjour,',
       body: 'Merci pour ta demande de ThermoClinic pour ton groupe. Nous te contacterons d\'ici '
         + 'quelques jours ouvrables pour convenir d\'une date, d\'un horaire et d\'un lieu.',
-      details: ['Club ou organisation : {club}', 'Nombre de participants : {count}'],
+      details: ['Club ou organisation : {club}', 'Nombre de participants : {count}', 'Lieu préféré : {location}'],
       reply: 'Tu veux ajouter quelque chose, comme une date ou un lieu préféré ? Réponds simplement à cet e-mail.',
       bye: 'Sportivement,\nThermoClinics',
     },
@@ -140,7 +143,7 @@ function doPost(e) {
   if (cache.get(key)) return webformsJson({ ok: true });
 
   const row = p.type === 'groep'
-    ? [new Date(), name, email, club, count, lang]
+    ? [new Date(), name, email, club, count, lang, location]
     : [new Date(), name, email, location, lang];
 
   const lock = LockService.getScriptLock();
@@ -152,6 +155,11 @@ function doPost(e) {
       sheet = ss.insertSheet(form.tab);
       sheet.appendRow(form.headers);
       sheet.setFrozenRows(1);
+    } else if (sheet.getLastColumn() < form.headers.length) {
+      // Tab made by an older version: add the headers of the new columns.
+      const from = sheet.getLastColumn() + 1;
+      sheet.getRange(1, from, 1, form.headers.length - from + 1)
+        .setValues([form.headers.slice(from - 1)]);
     }
     sheet.appendRow(row.map(webformsSafeCell));
   } catch (err) {
@@ -175,6 +183,7 @@ function doPost(e) {
           + 'E-mail: ' + email + '\n'
           + 'Club of organisatie: ' + (club || '-') + '\n'
           + 'Aantal deelnemers: ' + (count || '-') + '\n'
+          + 'Voorkeurslocatie: ' + (location || '-') + '\n'
           + 'Taal van de pagina: ' + (lang || '-') + '\n\n'
           + 'Beantwoord deze mail om direct te reageren. '
           + 'Alle aanvragen staan in het tabblad "' + form.tab + '".',

@@ -386,7 +386,9 @@ function initLeadForms(){
         form.classList.add('lf-done');
         showSuccess(form, status, button, t.formDone[kind]);
         track(kind === 'groep' ? 'group_submit' : 'waitlist_submit',
-          kind === 'groep' ? { count: data.get('count') || '' } : { location: data.get('location') || '' });
+          kind === 'groep'
+            ? { count: data.get('count') || '', location: data.get('location') || '' }
+            : { location: data.get('location') || '' });
       }catch(err){
         button.disabled = false;
         status.className = 'lf-status lf-error';
