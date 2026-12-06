@@ -96,6 +96,8 @@
   "waitlist_privacy": "Nous utilisons ton adresse e-mail uniquement pour t'informer des nouvelles dates. Tu peux te désinscrire à tout moment.",
   "form_name": "Nom",
   "form_email": "Adresse e-mail",
+  "form_location": "Lieu préféré",
+  "form_location_hint": "ville ou région",
   "form_club": "Club ou organisation",
   "form_count": "Nombre de participants",
   "form_optional": "(facultatif)",

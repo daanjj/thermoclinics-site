@@ -5,7 +5,7 @@
  *
  * Per formulier een eigen tabblad; het tabblad wordt vanzelf aangemaakt bij
  * de eerste inzending:
- *   - "Wachtlijst":       Tijdstip, Naam, E-mail, Taal
+ *   - "Wachtlijst":       Tijdstip, Naam, E-mail, Voorkeurslocatie, Taal
  *   - "Groepsaanvragen":  Tijdstip, Naam, E-mail, Club of organisatie, Aantal deelnemers, Taal
  * Bij elke groepsaanvraag gaat er een mail naar NOTIFY_EMAIL (beantwoorden
  * gaat direct naar de aanvrager).
@@ -20,7 +20,7 @@ const NOTIFY_EMAIL = 'info@thermoclinics.nl';
 const FORMS = {
   wachtlijst: {
     tab: 'Wachtlijst',
-    headers: ['Tijdstip', 'Naam', 'E-mail', 'Taal'],
+    headers: ['Tijdstip', 'Naam', 'E-mail', 'Voorkeurslocatie', 'Taal'],
   },
   groep: {
     tab: 'Groepsaanvragen',
@@ -44,6 +44,7 @@ function doPost(e) {
   const name = clean(p.name, 100);
   const email = clean(p.email, 200).toLowerCase();
   const club = clean(p.club, 150);
+  const location = clean(p.location, 100);
   const count = clean(p.count, 6).replace(/[^0-9]/g, '');
   const lang = clean(p.lang, 5);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -58,7 +59,7 @@ function doPost(e) {
 
   const row = p.type === 'groep'
     ? [new Date(), name, email, club, count ? Number(count) : '', lang]
-    : [new Date(), name, email, lang];
+    : [new Date(), name, email, location, lang];
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);

@@ -2,7 +2,8 @@
 
 De website heeft twee eigen formulieren:
 
-- **Wachtlijst** (onder de agenda): naam + e-mail, voor wie geen geschikte datum ziet.
+- **Wachtlijst** (onder de agenda): naam, e-mail en optioneel een voorkeurslocatie, voor wie
+  geen geschikte datum ziet.
 - **Groepsaanvraag** (onder "Voor wie"): naam, e-mail en optioneel club en aantal deelnemers.
 
 Het script `formulieren.gs` in deze map ontvangt die inzendingen en zet ze in de centrale

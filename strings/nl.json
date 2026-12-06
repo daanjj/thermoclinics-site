@@ -96,6 +96,8 @@
   "waitlist_privacy": "We gebruiken je e-mailadres alleen om je over nieuwe data te informeren. Afmelden kan altijd.",
   "form_name": "Naam",
   "form_email": "E-mailadres",
+  "form_location": "Voorkeurslocatie",
+  "form_location_hint": "plaats of regio",
   "form_club": "Club of organisatie",
   "form_count": "Aantal deelnemers",
   "form_optional": "(optioneel)",

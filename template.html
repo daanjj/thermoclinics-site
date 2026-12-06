@@ -267,6 +267,7 @@
         <div class="lf-fields">
           <label><span>{{form_name}}</span><input name="name" autocomplete="name" required maxlength="100"></label>
           <label><span>{{form_email}}</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label class="lf-wide"><span>{{form_location}} <em>{{form_optional}}</em></span><input name="location" autocomplete="address-level2" maxlength="100" placeholder="{{form_location_hint}}"></label>
         </div>
         <!-- Lokveld tegen spam: onzichtbaar voor mensen, bots vullen het in. -->
         <div class="lf-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>

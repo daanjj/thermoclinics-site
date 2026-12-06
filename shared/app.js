@@ -384,7 +384,7 @@ function initLeadForms(){
         status.className = 'lf-status lf-success';
         status.textContent = t.formDone[kind];
         track(kind === 'groep' ? 'group_submit' : 'waitlist_submit',
-          kind === 'groep' ? { count: data.get('count') || '' } : {});
+          kind === 'groep' ? { count: data.get('count') || '' } : { location: data.get('location') || '' });
       }catch(err){
         button.disabled = false;
         status.className = 'lf-status lf-error';
@@ -396,7 +396,7 @@ function initLeadForms(){
 
 // Zonder FORMS_ENDPOINT: open een e-mail met de ingevulde gegevens.
 function mailFallback(kind, data){
-  const lines = [['name', 'Naam'], ['email', 'E-mail'], ['club', 'Club'], ['count', 'Aantal']]
+  const lines = [['name', 'Naam'], ['email', 'E-mail'], ['location', 'Voorkeurslocatie'], ['club', 'Club'], ['count', 'Aantal']]
     .filter(([k]) => data.get(k))
     .map(([k, label]) => label + ': ' + data.get(k));
   location.href = 'mailto:info@thermoclinics.nl?subject=' + encodeURIComponent(t.mailSubject[kind])
