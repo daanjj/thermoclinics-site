@@ -53,7 +53,7 @@ const WEBFORMS_CONFIRM_MAIL = {
       body: 'Bedankt voor je aanvraag voor een ThermoClinic voor je groep. We nemen binnen een paar '
         + 'werkdagen contact met je op om datum, tijd en locatie af te stemmen.',
       details: ['Club of organisatie: {club}', 'Aantal deelnemers: {count}', 'Voorkeurslocatie: {location}'],
-      reply: 'Wil je alvast iets aanvullen, zoals een voorkeursdatum of plek? Beantwoord dan deze mail.',
+      reply: 'Wil je alvast iets aanvullen, zoals een voorkeursdatum of -plek? Beantwoord dan deze mail.',
       replyWithLocation: 'Wil je alvast iets aanvullen, zoals een voorkeursdatum? Beantwoord dan deze mail.',
       bye: 'Sportieve groet,\nThermoClinics',
     },
@@ -75,7 +75,7 @@ const WEBFORMS_CONFIRM_MAIL = {
       body: 'Merci pour ta demande de ThermoClinic pour ton groupe. Nous te contacterons d\'ici '
         + 'quelques jours ouvrables pour convenir d\'une date, d\'un horaire et d\'un lieu.',
       details: ['Club ou organisation : {club}', 'Nombre de participants : {count}', 'Lieu préféré : {location}'],
-      reply: 'Tu veux ajouter quelque chose, comme une date ou un lieu préféré ? Réponds simplement à cet e-mail.',
+      reply: 'Tu veux ajouter quelque chose, comme une date ou un lieu de préférence ? Réponds simplement à cet e-mail.',
       replyWithLocation: 'Tu veux ajouter quelque chose, comme une date préférée ? Réponds simplement à cet e-mail.',
       bye: 'Sportivement,\nThermoClinics',
     },
