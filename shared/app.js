@@ -338,7 +338,7 @@ function initLangMenu(){
    1. Het formulier wordt verstuurd naar een Google Apps Script-webapp
       (apps-script/WebForms.js, in het project van de centrale Sheet), die de inzending
       in de Sheet zet (tabbladen "Wachtlijst" en "Groepsaanvragen") en bij een
-      groepsaanvraag een mail stuurt. Installeren: apps-script/LEES-MIJ.md.
+      groepsaanvraag een mail stuurt. Installeren: apps-script/README.md.
    2. Plak de webapp-URL (eindigt op /exec) hieronder bij FORMS_ENDPOINT.
       Zolang die leeg is, opent versturen een e-mail aan info@ met de
       ingevulde gegevens, zodat de formulieren nu al werken.
