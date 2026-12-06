@@ -425,7 +425,7 @@ function showSuccess(form, status, button, message){
 
 // Zonder FORMS_ENDPOINT: open een e-mail met de ingevulde gegevens.
 function mailFallback(kind, data){
-  const lines = [['name', 'Naam'], ['email', 'E-mail'], ['location', 'Voorkeurslocatie'], ['club', 'Club'], ['count', 'Aantal']]
+  const lines = [['name', 'Naam'], ['email', 'E-mail'], ['phone', 'Telefoon'], ['location', 'Voorkeurslocatie'], ['club', 'Club'], ['count', 'Aantal']]
     .filter(([k]) => data.get(k))
     .map(([k, label]) => label + ': ' + data.get(k));
   location.href = 'mailto:info@thermoclinics.nl?subject=' + encodeURIComponent(t.mailSubject[kind])
