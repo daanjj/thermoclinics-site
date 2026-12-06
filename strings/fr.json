@@ -16,7 +16,8 @@
   "hero_title": "Découvre à quel point ton corps chauffe vraiment",
   "hero_lead": "Lors d'une ThermoClinic, tu mesures en direct ta température interne avec un capteur CORE pendant que tu fais du sport. Tu vois ce que l'effort fait à ton corps, et tu apprends à reconnaître, traiter et prévenir les accidents liés à la chaleur.",
   "hero_cta_signup": "Inscris-toi · 45 €",
-  "hero_cta_group": "Clinic pour ton club ou ton équipe",
+  "hero_cta_group": "Avec ton club ou ton équipe ?",
+  "hero_waitlist": "Aucune date ne te convient ? <a href=\"#wachtlijst\" data-umami-event=\"waitlist_click\" data-umami-event-button=\"hero\">Inscris-toi sur la liste d'attente</a> pour connaître en premier les nouvelles dates.",
   "hero_note": "Max <strong>15 participants</strong> par clinic. Également sur place pour les groupes de course et les clubs.",
 
   "chart_fig_aria": "Graphique d'exemple de température interne pendant l'effort",

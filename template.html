@@ -20,12 +20,12 @@
     <nav aria-label="{{nav_aria}}">
       <ul>
         <li><a href="#clinic">{{nav_clinic}}</a></li>
+        <li><a href="#data">{{nav_data}}</a></li>
+        <li><a href="#praktisch">{{nav_praktisch}}</a></li>
         <li><a href="#leren">{{nav_leren}}</a></li>
         <li><a href="#voorwie">{{nav_voorwie}}</a></li>
         <!--team--><li><a href="#doorwie">{{nav_doorwie}}</a></li><!--/team-->
-        <li><a href="#data">{{nav_data}}</a></li>
         <li><a href="#waarom">{{nav_waarom}}</a></li>
-        <li><a href="#praktisch">{{nav_praktisch}}</a></li>
       </ul>
     </nav>
     <a class="btn btn-hot" href="#praktisch" data-umami-event="signup_jump" data-umami-event-button="menu">{{nav_signup}}</a>
@@ -49,6 +49,7 @@
       </div>
       <!-- Eerstvolgende open clinic: wordt door app.js gevuld uit dezelfde agenda-Sheet; blijft verborgen als er niets gepland is. -->
       <p class="hero-next" id="hero-next" hidden></p>
+      <p class="hero-waitlist">{{hero_waitlist}}</p>
       <p class="hero-note">{{hero_note}}</p>
     </div>
 
@@ -144,6 +145,69 @@
       <img class="ph" src="/images/clinic-duurloop.jpg" alt="{{photo1_alt}}" loading="lazy">
       <!-- FOTO stap 3 (kerntemperatuur op de horloges): images/clinic-horloges.jpg, wordt vierkant uitgesneden vanuit het midden -->
       <img class="ph ph-square" src="/images/clinic-horloges.jpg" alt="{{photo3_alt}}" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- GEPLANDE CLINICS -->
+<!-- ============ GEPLANDE CLINICS — komt automatisch uit Google Calendar, hier niets aanpassen ============ -->
+<section id="data" class="agenda">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{agenda_eyebrow}}</p>
+      <h2>{{agenda_title}}</h2>
+      <p>{{agenda_intro}}</p>
+    </div>
+    <div class="events" id="events">
+      <div class="agenda-fallback" id="agenda-fallback">{{agenda_loading}}</div>
+    </div>
+    <p class="agenda-note">{{agenda_note}}</p>
+    <!-- WACHTLIJST: formulier, verstuurd naar de Sheet via apps-script/WebForms.js -->
+    <div class="leadform-wrap" id="wachtlijst">
+      <form class="leadform" data-form="wachtlijst" novalidate>
+        <div class="lf-head">
+          <h3>{{waitlist_title}}</h3>
+          <p>{{waitlist_text}}</p>
+        </div>
+        <div class="lf-fields">
+          <label><span>{{form_name}}</span><input name="name" autocomplete="name" required maxlength="100"></label>
+          <label><span>{{form_email}}</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label class="lf-wide"><span>{{form_location}} <em>{{form_optional}}</em></span><input name="location" autocomplete="address-level2" maxlength="100" placeholder="{{form_location_hint}}"></label>
+        </div>
+        <!-- Lokveld tegen spam: onzichtbaar voor mensen, bots vullen het in. -->
+        <div class="lf-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-hot" type="submit">{{waitlist_btn}}</button>
+        <p class="lf-privacy">{{waitlist_privacy}}</p>
+        <p class="lf-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- PRAKTISCH / INSCHRIJVEN -->
+<!-- ============ PRAKTISCH — de feitenlijst en de inschrijf-kaart (knop -> Google Form) ============ -->
+<section id="praktisch" class="prak">
+  <div class="wrap">
+    <div class="prak-head">
+      <p class="eyebrow">{{prak_eyebrow}}</p>
+      <h2>{{prak_title}}</h2>
+    </div>
+    <ul class="prak-list">
+      <li><b>{{prak_item1_label}}</b><span>{{prak_item1_value}}</span></li>
+      <li><b>{{prak_item2_label}}</b><span>{{prak_item2_value}}</span></li>
+      <li><b>{{prak_item3_label}}</b><span>{{prak_item3_value}}</span></li>
+      <li><b>{{prak_item4_label}}</b><span>{{prak_item4_value}}</span></li>
+      <li><b>{{prak_item5_label}}</b><span>{{prak_item5_value}}</span></li>
+      <li><b>{{prak_item6_label}}</b><span>{{prak_item6_value}}</span></li>
+    </ul>
+    <div class="signup">
+      <h3>{{signup_title}}</h3>
+      <!-- Open clinics met directe inschrijflink: wordt door app.js gevuld uit de agenda-Sheet. -->
+      <ul class="signup-dates" id="signup-dates" hidden></ul>
+      <p>{{signup_text}}</p>
+      <a class="btn btn-hot" href="https://forms.gle/ppYkgLkQPBkrKdsA8" target="_blank" rel="noopener" data-umami-event="signup_click" data-umami-event-button="praktisch">{{signup_btn}}</a>
+      <a class="btn btn-ghost" href="#groep" data-umami-event="group_click" data-umami-event-button="praktisch">{{signup_group_btn}}</a>
+      <p class="alt">{{signup_alt}}</p>
     </div>
   </div>
 </section>
@@ -245,41 +309,6 @@
 </section>
 <!--/team-->
 
-<!-- GEPLANDE CLINICS -->
-<!-- ============ GEPLANDE CLINICS — komt automatisch uit Google Calendar, hier niets aanpassen ============ -->
-<section id="data" class="agenda">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">{{agenda_eyebrow}}</p>
-      <h2>{{agenda_title}}</h2>
-      <p>{{agenda_intro}}</p>
-    </div>
-    <div class="events" id="events">
-      <div class="agenda-fallback" id="agenda-fallback">{{agenda_loading}}</div>
-    </div>
-    <p class="agenda-note">{{agenda_note}}</p>
-    <!-- WACHTLIJST: formulier, verstuurd naar de Sheet via apps-script/WebForms.js -->
-    <div class="leadform-wrap" id="wachtlijst">
-      <form class="leadform" data-form="wachtlijst" novalidate>
-        <div class="lf-head">
-          <h3>{{waitlist_title}}</h3>
-          <p>{{waitlist_text}}</p>
-        </div>
-        <div class="lf-fields">
-          <label><span>{{form_name}}</span><input name="name" autocomplete="name" required maxlength="100"></label>
-          <label><span>{{form_email}}</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
-          <label class="lf-wide"><span>{{form_location}} <em>{{form_optional}}</em></span><input name="location" autocomplete="address-level2" maxlength="100" placeholder="{{form_location_hint}}"></label>
-        </div>
-        <!-- Lokveld tegen spam: onzichtbaar voor mensen, bots vullen het in. -->
-        <div class="lf-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn btn-hot" type="submit">{{waitlist_btn}}</button>
-        <p class="lf-privacy">{{waitlist_privacy}}</p>
-        <p class="lf-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
 <!-- WAAROM -->
 <!-- ============ WAAROM — donkere sectie met het verhaal en de feiten ============ -->
 <section id="waarom" class="why">
@@ -318,34 +347,6 @@
       <cite id="quote-cite">{{quote_cite}}</cite>
     </blockquote>
     <p class="quote-submit">{{quote_submit}}</p>
-  </div>
-</section>
-
-<!-- PRAKTISCH / INSCHRIJVEN -->
-<!-- ============ PRAKTISCH — de feitenlijst en de inschrijf-kaart (knop -> Google Form) ============ -->
-<section id="praktisch" class="prak">
-  <div class="wrap">
-    <div class="prak-head">
-      <p class="eyebrow">{{prak_eyebrow}}</p>
-      <h2>{{prak_title}}</h2>
-    </div>
-    <ul class="prak-list">
-      <li><b>{{prak_item1_label}}</b><span>{{prak_item1_value}}</span></li>
-      <li><b>{{prak_item2_label}}</b><span>{{prak_item2_value}}</span></li>
-      <li><b>{{prak_item3_label}}</b><span>{{prak_item3_value}}</span></li>
-      <li><b>{{prak_item4_label}}</b><span>{{prak_item4_value}}</span></li>
-      <li><b>{{prak_item5_label}}</b><span>{{prak_item5_value}}</span></li>
-      <li><b>{{prak_item6_label}}</b><span>{{prak_item6_value}}</span></li>
-    </ul>
-    <div class="signup">
-      <h3>{{signup_title}}</h3>
-      <!-- Open clinics met directe inschrijflink: wordt door app.js gevuld uit de agenda-Sheet. -->
-      <ul class="signup-dates" id="signup-dates" hidden></ul>
-      <p>{{signup_text}}</p>
-      <a class="btn btn-hot" href="https://forms.gle/ppYkgLkQPBkrKdsA8" target="_blank" rel="noopener" data-umami-event="signup_click" data-umami-event-button="praktisch">{{signup_btn}}</a>
-      <a class="btn btn-ghost" href="#groep" data-umami-event="group_click" data-umami-event-button="praktisch">{{signup_group_btn}}</a>
-      <p class="alt">{{signup_alt}}</p>
-    </div>
   </div>
 </section>
 

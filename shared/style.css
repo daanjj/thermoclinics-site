@@ -39,8 +39,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,250,248,.92);backdro
 .btn:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
 .btn-hot{background:var(--hot);color:#fff}
 .btn-hot:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(217,71,43,.35)}
-.btn-ghost{border-color:var(--ink);color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-ghost{background:#e6f4fb;border-color:var(--cool);color:#00618f}
+.btn-ghost:hover{background:var(--cool);border-color:var(--cool);color:#fff;transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,147,214,.3)}
 .nav .btn{padding:9px 18px;margin-left:0;white-space:nowrap}
 .nav-toggle{display:none}
 .lang{display:flex;align-items:center;margin-left:auto;position:relative}
@@ -68,6 +68,9 @@ h1 .deg{color:var(--hot)}
 /* eerstvolgende open clinic onder de knoppen (gevuld door app.js) */
 .hero-next{margin-top:20px;padding:12px 16px;border-left:4px solid var(--hot);background:#fff;border-radius:0 10px 10px 0;font-size:.95rem;box-shadow:0 4px 16px rgba(21,33,46,.05)}
 .hero-next[hidden]{display:none}
+.hero-waitlist{margin-top:14px;font-size:.92rem;color:var(--ink-soft)}
+.hero-waitlist a{color:var(--hot);font-weight:600;text-decoration:none}
+.hero-waitlist a:hover{text-decoration:underline}
 .hero-next .hn-label{display:block;font-family:var(--font-data);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:2px}
 .hero-next a{font-weight:700;color:var(--ink);text-decoration:none}
 .hero-next a:hover{color:var(--hot)}
