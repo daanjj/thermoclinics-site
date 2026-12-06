@@ -45,8 +45,10 @@
       <p class="lead">{{hero_lead}}</p>
       <div class="cta-row">
         <a class="btn btn-hot" href="#praktisch" data-umami-event="signup_jump" data-umami-event-button="hero">{{hero_cta_signup}}</a>
-        <a class="btn btn-ghost" href="#clinic">{{hero_cta_expect}}</a>
+        <a class="btn btn-ghost" href="#groep" data-umami-event="group_click" data-umami-event-button="hero">{{hero_cta_group}}</a>
       </div>
+      <!-- Eerstvolgende open clinic: wordt door app.js gevuld uit dezelfde agenda-Sheet; blijft verborgen als er niets gepland is. -->
+      <p class="hero-next" id="hero-next" hidden></p>
       <p class="hero-note">{{hero_note}}</p>
     </div>
 
@@ -194,12 +196,33 @@
         <h3>{{who2_title}}</h3>
         <p>{{who2_text}}</p>
         <span class="price">{{who2_price}}</span>
+        <a class="card-cta" href="#groep" data-umami-event="group_click" data-umami-event-button="voorwie">{{who2_cta}}</a>
       </div>
       <div class="card">
         <h3>{{who3_title}}</h3>
         <p>{{who3_text}}</p>
         <span class="price">{{who3_price}}</span>
       </div>
+    </div>
+    <!-- GROEPSAANVRAAG: formulier, verstuurd naar de Sheet via apps-script/WebForms.js -->
+    <div class="leadform-wrap" id="groep">
+      <form class="leadform" data-form="groep" novalidate>
+        <div class="lf-head">
+          <h3>{{group_title}}</h3>
+          <p>{{group_text}}</p>
+        </div>
+        <div class="lf-fields">
+          <label><span>{{form_name}}</span><input name="name" autocomplete="name" required maxlength="100"></label>
+          <label><span>{{form_email}}</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label><span>{{form_club}} <em>{{form_optional}}</em></span><input name="club" autocomplete="organization" maxlength="150"></label>
+          <label><span>{{form_count}} <em>{{form_optional}}</em></span><input name="count" maxlength="40"></label>
+        </div>
+        <!-- Lokveld tegen spam: onzichtbaar voor mensen, bots vullen het in. -->
+        <div class="lf-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-hot" type="submit">{{group_btn}}</button>
+        <p class="lf-privacy">{{group_privacy}}</p>
+        <p class="lf-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -234,6 +257,25 @@
       <div class="agenda-fallback" id="agenda-fallback">{{agenda_loading}}</div>
     </div>
     <p class="agenda-note">{{agenda_note}}</p>
+    <!-- WACHTLIJST: formulier, verstuurd naar de Sheet via apps-script/WebForms.js -->
+    <div class="leadform-wrap" id="wachtlijst">
+      <form class="leadform" data-form="wachtlijst" novalidate>
+        <div class="lf-head">
+          <h3>{{waitlist_title}}</h3>
+          <p>{{waitlist_text}}</p>
+        </div>
+        <div class="lf-fields">
+          <label><span>{{form_name}}</span><input name="name" autocomplete="name" required maxlength="100"></label>
+          <label><span>{{form_email}}</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label class="lf-wide"><span>{{form_location}} <em>{{form_optional}}</em></span><input name="location" autocomplete="address-level2" maxlength="100" placeholder="{{form_location_hint}}"></label>
+        </div>
+        <!-- Lokveld tegen spam: onzichtbaar voor mensen, bots vullen het in. -->
+        <div class="lf-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-hot" type="submit">{{waitlist_btn}}</button>
+        <p class="lf-privacy">{{waitlist_privacy}}</p>
+        <p class="lf-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -296,8 +338,11 @@
     </ul>
     <div class="signup">
       <h3>{{signup_title}}</h3>
+      <!-- Open clinics met directe inschrijflink: wordt door app.js gevuld uit de agenda-Sheet. -->
+      <ul class="signup-dates" id="signup-dates" hidden></ul>
       <p>{{signup_text}}</p>
       <a class="btn btn-hot" href="https://forms.gle/ppYkgLkQPBkrKdsA8" target="_blank" rel="noopener" data-umami-event="signup_click" data-umami-event-button="praktisch">{{signup_btn}}</a>
+      <a class="btn btn-ghost" href="#groep" data-umami-event="group_click" data-umami-event-button="praktisch">{{signup_group_btn}}</a>
       <p class="alt">{{signup_alt}}</p>
     </div>
   </div>

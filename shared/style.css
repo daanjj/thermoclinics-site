@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,250,248,.92);backdro
 .btn-hot:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(217,71,43,.35)}
 .btn-ghost{border-color:var(--ink);color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:#fff}
-.nav .btn{padding:9px 18px;margin-left:0}
+.nav .btn{padding:9px 18px;margin-left:0;white-space:nowrap}
 .nav-toggle{display:none}
 .lang{display:flex;align-items:center;margin-left:auto;position:relative}
 .lang-toggle{all:unset;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;background:#fff;box-shadow:0 0 0 1px rgba(21,33,46,.08)}
@@ -65,6 +65,12 @@ h1 .deg{color:var(--hot)}
 .hero p.lead{margin:22px 0 30px;font-size:1.13rem;color:var(--ink-soft);max-width:34em}
 .hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
 .hero-note{margin-top:18px;font-size:.86rem;color:var(--ink-soft)}
+/* eerstvolgende open clinic onder de knoppen (gevuld door app.js) */
+.hero-next{margin-top:20px;padding:12px 16px;border-left:4px solid var(--hot);background:#fff;border-radius:0 10px 10px 0;font-size:.95rem;box-shadow:0 4px 16px rgba(21,33,46,.05)}
+.hero-next[hidden]{display:none}
+.hero-next .hn-label{display:block;font-family:var(--font-data);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:2px}
+.hero-next a{font-weight:700;color:var(--ink);text-decoration:none}
+.hero-next a:hover{color:var(--hot)}
 .hero-note strong{font-family:var(--font-data);font-weight:500;color:var(--ink)}
 
 /* hero chart */
@@ -131,6 +137,8 @@ h2{font-family:var(--font-display);font-weight:800;font-stretch:92%;font-size:cl
 .who{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .who .card h3{display:flex;align-items:center;gap:10px}
 .price{font-family:var(--font-data);font-size:.82rem;color:var(--hot);margin-top:12px;display:block}
+.card-cta{display:inline-block;margin-top:14px;font-weight:700;font-size:.95rem;color:var(--hot);text-decoration:none}
+.card-cta:hover{text-decoration:underline}
 
 /* door wie: instructeurs (uit de map instructors/) */
 .team-sec{border-top:1px solid var(--line)}
@@ -164,6 +172,35 @@ h2{font-family:var(--font-display);font-weight:800;font-stretch:92%;font-size:cl
 .agenda-fallback{border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--ink-soft);font-size:.95rem;grid-column:1/-1}
 .agenda-note{margin-top:22px;font-size:.86rem;color:var(--ink-soft)}
 
+/* formulieren op de pagina: wachtlijst (#wachtlijst) en groepsaanvraag (#groep) */
+.leadform-wrap{margin-top:40px;scroll-margin-top:90px}
+.leadform{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 34px;box-shadow:0 12px 40px rgba(21,33,46,.06);display:grid;grid-template-columns:1fr 1.4fr;column-gap:40px;row-gap:14px;align-items:start}
+.agenda .leadform{background:var(--paper)}
+.lf-head{grid-row:1/5}
+.lf-head h3{font-family:var(--font-display);font-weight:800;font-size:1.3rem;margin-bottom:8px}
+.lf-head p{color:var(--ink-soft);font-size:.97rem}
+.lf-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lf-fields label{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:600}
+.lf-fields label em{font-style:normal;font-weight:400;color:var(--ink-soft)}
+.lf-fields .lf-wide{grid-column:1/-1}
+.lf-fields input::placeholder{color:#9aa5b1}
+.lf-fields input{font:inherit;font-weight:400;font-size:1rem;padding:11px 14px;border:1px solid #cfc9bf;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.lf-fields input:focus{outline:3px solid rgba(0,147,214,.35);border-color:var(--cool)}
+.leadform .btn{justify-self:start;cursor:pointer;font-size:1rem}
+.leadform .btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+.lf-privacy{font-size:.8rem;color:var(--ink-soft)}
+.lf-status{font-size:.95rem;font-weight:600}
+.lf-status:empty{display:none}
+.lf-status a{color:inherit}
+.lf-success{color:#1f7a4a;display:flex;align-items:flex-start;gap:14px;justify-content:space-between}
+.lf-close{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink-soft);font-size:1.25rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .15s ease,color .15s ease}
+.lf-close:hover{border-color:var(--hot);color:var(--hot)}
+.lf-close:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+.lf-error{color:var(--hot-deep)}
+.lf-done .lf-fields,.lf-done .btn,.lf-done .lf-privacy{display:none}
+/* lokveld tegen spam: buiten beeld, niet met display:none zodat bots het wel zien */
+.lf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
 /* waarom: ingetogen donker blok */
 .why{background:var(--ink);color:#e9ecef;padding:96px 0}
 .why .eyebrow{color:var(--warm)}
@@ -190,6 +227,16 @@ h2{font-family:var(--font-display);font-weight:800;font-stretch:92%;font-size:cl
 .signup h3{font-family:var(--font-display);font-weight:800;font-size:1.4rem;margin-bottom:10px}
 .signup p{color:var(--ink-soft);font-size:.97rem;margin-bottom:22px}
 .signup .btn{width:100%;text-align:center;margin-bottom:12px}
+/* open clinics in de inschrijfkaart (gevuld door app.js) */
+.signup-dates{list-style:none;margin:0 0 20px;display:grid;gap:10px}
+.signup-dates[hidden]{display:none}
+.prak .signup-dates li{display:block;padding:0;border:0;font-size:inherit}
+.prak .signup-dates span{text-align:left}
+.signup-dates a{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.signup-dates a:hover{border-color:var(--hot);transform:translateY(-1px)}
+.signup-dates .sd-when{font-family:var(--font-data);font-weight:500;font-size:.92rem;color:var(--hot)}
+.signup-dates .sd-loc{grid-column:1;font-size:.9rem;color:var(--ink-soft)}
+.signup-dates .sd-go{grid-column:2;grid-row:1/3;font-size:1.2rem;color:var(--hot)}
 .signup .alt{font-size:.86rem;color:var(--ink-soft);text-align:center}
 
 /* testimonial */
@@ -252,6 +299,9 @@ footer li{margin-bottom:8px}
   .steps{grid-template-columns:1fr;gap:36px}
   .steps::before{left:26px;right:auto;top:8%;bottom:8%;width:6px;height:auto;background:linear-gradient(180deg,var(--cool),var(--warm),var(--hot))}
   .cards,.who,.events{grid-template-columns:1fr}
+  .leadform{grid-template-columns:1fr;padding:24px}
+  .lf-head{grid-row:auto}
+  .leadform .btn{justify-self:stretch;text-align:center}
   .photoband{grid-template-columns:1fr}
   .ph-square{aspect-ratio:3/2}
   footer .wrap{grid-template-columns:1fr}
@@ -259,6 +309,7 @@ footer li{margin-bottom:8px}
   .team-card,.team-n4 .team-card{flex-basis:calc((100% - 24px) / 2)}
 }
 @media(max-width:600px){
+  .lf-fields{grid-template-columns:1fr}
   .team{gap:16px}
   .team-card,.team-n4 .team-card{flex-basis:100%;grid-template-columns:88px minmax(0,1fr);column-gap:16px;align-items:center;padding:18px}
   .team-photo{width:88px;border-radius:12px}

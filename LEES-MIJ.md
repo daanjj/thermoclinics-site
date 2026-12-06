@@ -16,6 +16,7 @@ shared/
   app.js           ← alle code (agenda + testimonials), voor alle talen
 images/            ← logo's en foto's
 public/            ← _redirects (oude adressen doorsturen) en 404.html (pagina niet gevonden)
+apps-script/       ← WebForms.js: zet de wachtlijst en groepsaanvragen in de Sheet, zie apps-script/README.md
 instructors/       ← één map per instructeur (foto + info.txt), zie instructors/LEES-MIJ.md
 dist/              ← het eindresultaat (wordt automatisch gegenereerd, hier niets aanpassen)
 ```
@@ -92,6 +93,11 @@ dagelijks tekstonderhoud.
 - `FORM_URL`               -> link naar het inschrijf-Form
 - `FORM_PREFILL_BASE` + `FORM_ENTRY` -> link die de gekozen clinic voorselecteert
 - `TESTIMONIALS_TSV_URL`   -> gepubliceerde TSV van het tabblad "Goedgekeurd"
+- `FORMS_ENDPOINT`         -> webapp-URL van het script dat de wachtlijst en de
+  groepsaanvragen in de Sheet zet. Script: `apps-script/WebForms.js`, installeren: zie `apps-script/README.md`.
+
+De open clinics uit `CLINICS_TSV_URL` verschijnen op drie plekken: in de agenda, als
+"Eerstvolgende open clinic" bovenaan de pagina en als lijstje in de inschrijfkaart.
 
 ## Frans toevoegen (later)
 
