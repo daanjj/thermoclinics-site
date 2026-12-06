@@ -18,8 +18,8 @@ const i18n = {
     formSending: 'Versturen…',
     formInvalid: 'Vul je naam en een geldig e-mailadres in.',
     formError: 'Versturen is niet gelukt. Probeer het nog eens, of mail naar <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
-    formDone: { wachtlijst: 'Dank je! Je staat op de lijst en hoort het als eerste zodra er nieuwe data zijn.',
-                groep: 'Dank je! We nemen binnen een paar werkdagen contact met je op om de clinic te plannen.' },
+    formDone: { wachtlijst: 'Dank je! Je staat op de lijst en hoort het als eerste zodra er nieuwe data zijn. Je krijgt een bevestiging per mail.',
+                groep: 'Dank je! We nemen binnen een paar werkdagen contact met je op om de clinic te plannen. Je krijgt een bevestiging per mail.' },
     mailSubject: { wachtlijst: 'Wachtlijst ThermoClinics', groep: 'Aanvraag groepsclinic' },
     closeMessage: 'Melding sluiten'
   },
@@ -37,8 +37,8 @@ const i18n = {
     formSending: 'Sending…',
     formInvalid: 'Please enter your name and a valid email address.',
     formError: 'Sending didn\'t work. Please try again, or email <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
-    formDone: { wachtlijst: 'Thank you! You\'re on the list and will be the first to hear about new dates.',
-                groep: 'Thank you! We\'ll get in touch within a few working days to plan the clinic.' },
+    formDone: { wachtlijst: 'Thank you! You\'re on the list and will be the first to hear about new dates. A confirmation is on its way to your inbox.',
+                groep: 'Thank you! We\'ll get in touch within a few working days to plan the clinic. A confirmation is on its way to your inbox.' },
     mailSubject: { wachtlijst: 'ThermoClinics waiting list', groep: 'Group clinic request' },
     closeMessage: 'Close message'
   },
@@ -56,8 +56,8 @@ const i18n = {
     formSending: 'Envoi…',
     formInvalid: 'Indique ton nom et une adresse e-mail valide.',
     formError: 'L\'envoi n\'a pas fonctionné. Réessaie, ou envoie un e-mail à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
-    formDone: { wachtlijst: 'Merci ! Tu es sur la liste et nous te préviendrons en priorité des nouvelles dates.',
-                groep: 'Merci ! Nous te contacterons d\'ici quelques jours ouvrables pour planifier la clinic.' },
+    formDone: { wachtlijst: 'Merci ! Tu es sur la liste et nous te préviendrons en priorité des nouvelles dates. Tu vas recevoir une confirmation par e-mail.',
+                groep: 'Merci ! Nous te contacterons d\'ici quelques jours ouvrables pour planifier la clinic. Tu vas recevoir une confirmation par e-mail.' },
     mailSubject: { wachtlijst: 'Liste d\'attente ThermoClinics', groep: 'Demande de clinic de groupe' },
     closeMessage: 'Fermer le message'
   }
@@ -386,7 +386,9 @@ function initLeadForms(){
         form.classList.add('lf-done');
         showSuccess(form, status, button, t.formDone[kind]);
         track(kind === 'groep' ? 'group_submit' : 'waitlist_submit',
-          kind === 'groep' ? { count: data.get('count') || '' } : { location: data.get('location') || '' });
+          kind === 'groep'
+            ? { count: data.get('count') || '', location: data.get('location') || '' }
+            : { location: data.get('location') || '' });
       }catch(err){
         button.disabled = false;
         status.className = 'lf-status lf-error';
