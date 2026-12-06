@@ -39,20 +39,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,250,248,.92);backdro
 .btn:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
 .btn-hot{background:var(--hot);color:#fff}
 .btn-hot:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(217,71,43,.35)}
-.btn-ghost{border-color:var(--ink);color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:#fff}
-/* TIJDELIJK: drie voorstellen voor .btn-ghost (zie app.js, ?knop=1/2/3) */
-/* 1. Donkerblauw gevuld: tweede knop in de inktkleur van de site */
-.knop-1 .btn-ghost{background:var(--ink);border-color:var(--ink);color:#fff}
-.knop-1 .btn-ghost:hover{background:var(--ink);color:#fff;transform:translateY(-1px);box-shadow:0 6px 18px rgba(21,33,46,.3)}
-/* 2. Thermometer-rand: wit vlak met de koel-warm-heet verloop als rand, schaduw en pijl */
-.knop-2 .btn-ghost{border-color:transparent;color:var(--ink);background:linear-gradient(#fff,#fff) padding-box,var(--thermo) border-box;box-shadow:0 4px 14px rgba(21,33,46,.10)}
-.knop-2 .btn-ghost::after{content:"\2192";display:inline-block;margin-left:.45em;transition:transform .15s ease}
-.knop-2 .btn-ghost:hover{background:linear-gradient(#fff,#fff) padding-box,var(--thermo) border-box;color:var(--ink);transform:translateY(-1px);box-shadow:0 8px 22px rgba(21,33,46,.16)}
-.knop-2 .btn-ghost:hover::after{transform:translateX(3px)}
-/* 3. Koel blauw: lichtblauwe vulling en blauwe rand, de 'veilige zone'-kleur tegenover het rood */
-.knop-3 .btn-ghost{background:#e6f4fb;border-color:var(--cool);color:#00618f}
-.knop-3 .btn-ghost:hover{background:var(--cool);border-color:var(--cool);color:#fff;transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,147,214,.3)}
+.btn-ghost{background:#e6f4fb;border-color:var(--cool);color:#00618f}
+.btn-ghost:hover{background:var(--cool);border-color:var(--cool);color:#fff;transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,147,214,.3)}
 .nav .btn{padding:9px 18px;margin-left:0;white-space:nowrap}
 .nav-toggle{display:none}
 .lang{display:flex;align-items:center;margin-left:auto;position:relative}
