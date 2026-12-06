@@ -347,7 +347,7 @@ function initLangMenu(){
    lokveld of die binnen 3 seconden verstuurd zijn.
    Umami: na een gelukte inzending het event waitlist_submit of group_submit.
    ============================================================ */
-const FORMS_ENDPOINT = '';
+const FORMS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyKJZjd3jZgPwnrS75Bfe28OUR-6BYPQqYhLw63CHf2MIIEcesxVm7o6qalgiYGpqvq/exec';
 const PAGE_LOADED_AT = Date.now();
 
 function initLeadForms(){
