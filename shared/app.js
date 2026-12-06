@@ -20,7 +20,8 @@ const i18n = {
     formError: 'Versturen is niet gelukt. Probeer het nog eens, of mail naar <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
     formDone: { wachtlijst: 'Dank je! Je staat op de lijst en hoort het als eerste zodra er nieuwe data zijn.',
                 groep: 'Dank je! We nemen binnen een paar werkdagen contact met je op om de clinic te plannen.' },
-    mailSubject: { wachtlijst: 'Wachtlijst ThermoClinics', groep: 'Aanvraag groepsclinic' }
+    mailSubject: { wachtlijst: 'Wachtlijst ThermoClinics', groep: 'Aanvraag groepsclinic' },
+    closeMessage: 'Melding sluiten'
   },
   en: {
     noClinics: 'There are no open clinics scheduled right now. Email <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> to arrange one for your group or club.',
@@ -38,7 +39,8 @@ const i18n = {
     formError: 'Sending didn\'t work. Please try again, or email <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
     formDone: { wachtlijst: 'Thank you! You\'re on the list and will be the first to hear about new dates.',
                 groep: 'Thank you! We\'ll get in touch within a few working days to plan the clinic.' },
-    mailSubject: { wachtlijst: 'ThermoClinics waiting list', groep: 'Group clinic request' }
+    mailSubject: { wachtlijst: 'ThermoClinics waiting list', groep: 'Group clinic request' },
+    closeMessage: 'Close message'
   },
   fr: {
     noClinics: 'Aucune clinic ouverte n\'est prévue pour le moment. Envoie un e-mail à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> pour en organiser une pour ton groupe ou ton club.',
@@ -56,7 +58,8 @@ const i18n = {
     formError: 'L\'envoi n\'a pas fonctionné. Réessaie, ou envoie un e-mail à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
     formDone: { wachtlijst: 'Merci ! Tu es sur la liste et nous te préviendrons en priorité des nouvelles dates.',
                 groep: 'Merci ! Nous te contacterons d\'ici quelques jours ouvrables pour planifier la clinic.' },
-    mailSubject: { wachtlijst: 'Liste d\'attente ThermoClinics', groep: 'Demande de clinic de groupe' }
+    mailSubject: { wachtlijst: 'Liste d\'attente ThermoClinics', groep: 'Demande de clinic de groupe' },
+    closeMessage: 'Fermer le message'
   }
 };
 const t = i18n[document.documentElement.lang] ?? i18n.nl;
@@ -381,8 +384,7 @@ function initLeadForms(){
         const json = await res.json();
         if(!json.ok) throw new Error(json.error || 'error');
         form.classList.add('lf-done');
-        status.className = 'lf-status lf-success';
-        status.textContent = t.formDone[kind];
+        showSuccess(form, status, button, t.formDone[kind]);
         track(kind === 'groep' ? 'group_submit' : 'waitlist_submit',
           kind === 'groep' ? { count: data.get('count') || '' } : { location: data.get('location') || '' });
       }catch(err){
@@ -392,6 +394,31 @@ function initLeadForms(){
       }
     });
   });
+}
+
+// Bedankt-melding met een kruisje: sluiten maakt het formulier weer leeg en
+// zichtbaar, zodat iemand eventueel nog een aanvraag kan doen.
+function showSuccess(form, status, button, message){
+  status.className = 'lf-status lf-success';
+  status.textContent = '';
+  const text = document.createElement('span');
+  text.textContent = message;
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'lf-close';
+  close.setAttribute('aria-label', t.closeMessage);
+  close.title = t.closeMessage;
+  close.innerHTML = '&times;';
+  close.addEventListener('click', () => {
+    form.reset();
+    form.classList.remove('lf-done');
+    status.className = 'lf-status';
+    status.textContent = '';
+    button.disabled = false;
+    const first = form.querySelector('input[name=name]');
+    if(first) first.focus();
+  });
+  status.append(text, close);
 }
 
 // Zonder FORMS_ENDPOINT: open een e-mail met de ingevulde gegevens.

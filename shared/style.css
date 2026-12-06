@@ -192,7 +192,10 @@ h2{font-family:var(--font-display);font-weight:800;font-stretch:92%;font-size:cl
 .lf-status{font-size:.95rem;font-weight:600}
 .lf-status:empty{display:none}
 .lf-status a{color:inherit}
-.lf-success{color:#1f7a4a}
+.lf-success{color:#1f7a4a;display:flex;align-items:flex-start;gap:14px;justify-content:space-between}
+.lf-close{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink-soft);font-size:1.25rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .15s ease,color .15s ease}
+.lf-close:hover{border-color:var(--hot);color:var(--hot)}
+.lf-close:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
 .lf-error{color:var(--hot-deep)}
 .lf-done .lf-fields,.lf-done .btn,.lf-done .lf-privacy{display:none}
 /* lokveld tegen spam: buiten beeld, niet met display:none zodat bots het wel zien */
