@@ -190,6 +190,47 @@ function parseTSV(text){
 }
 loadTestimonial();
 initLangMenu();
+keepHashTargetInView();
+
+/* ============================================================
+   Bij binnenkomst via een link met #sectie (bijv. /#praktisch, waar
+   /inschrijven-thermo-clinic naartoe doorstuurt) springt de browser
+   meteen naar die sectie. Daarna laden de agenda en de quote boven de
+   sectie nog in, waardoor de pagina langer wordt en de sectie uit beeld
+   schuift. Daarom houden we de sectie bovenaan zolang de pagina nog van
+   hoogte verandert, tot de bezoeker zelf scrolt, tikt of een toets
+   indrukt (of na 10 seconden).
+   ============================================================ */
+function keepHashTargetInView(){
+  let id;
+  try{ id = decodeURIComponent(location.hash.slice(1)); }catch(e){ return; }
+  const target = id && document.getElementById(id);
+  if(!target || !('ResizeObserver' in window)) return;
+
+  const root = document.documentElement;
+  const userEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  let active = true;
+
+  function pin(){
+    if(!active) return;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';           // direct, niet animeren
+    target.scrollIntoView({ block: 'start' });
+    root.style.scrollBehavior = prev;
+  }
+  function stop(){
+    if(!active) return;
+    active = false;
+    observer.disconnect();
+    userEvents.forEach((e) => window.removeEventListener(e, stop, true));
+  }
+
+  const observer = new ResizeObserver(pin);
+  observer.observe(document.body);
+  userEvents.forEach((e) => window.addEventListener(e, stop, { capture: true, passive: true }));
+  window.addEventListener('hashchange', stop);
+  setTimeout(stop, 10000);
+}
 
 function initLangMenu(){
   const toggle = document.querySelector('.lang-toggle');
