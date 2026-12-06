@@ -43,8 +43,8 @@ const i18n = {
     closeMessage: 'Close message'
   },
   fr: {
-    noClinics: 'Aucune clinic ouverte n\'est prévue pour le moment. Envoie un e-mail à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> pour en organiser une pour ton groupe ou ton club.',
-    calendarError: 'L\'agenda ne peut pas être chargé pour le moment. Envoie un e-mail à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> pour connaître les prochaines dates.',
+    noClinics: 'Aucune clinic ouverte n\'est prévue pour le moment. Envoie un courriel à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> pour en organiser une pour ton groupe ou ton club.',
+    calendarError: 'L\'agenda ne peut pas être chargé pour le moment. Envoie un courriel à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> pour connaître les prochaines dates.',
     locale: 'fr-FR',
     seats: n => n + ' place' + (n === 1 ? '' : 's') + ' libre' + (n === 1 ? '' : 's'),
     full: 'Complet',
@@ -54,10 +54,10 @@ const i18n = {
     nextQuote: 'Citation suivante',
     nextClinic: 'Prochaine clinic ouverte :',
     formSending: 'Envoi…',
-    formInvalid: 'Indique ton nom et une adresse e-mail valide.',
-    formError: 'L\'envoi n\'a pas fonctionné. Réessaie, ou envoie un e-mail à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
-    formDone: { wachtlijst: 'Merci ! Tu es sur la liste et nous te préviendrons en priorité des nouvelles dates. Tu vas recevoir une confirmation par e-mail.',
-                groep: 'Merci ! Nous te contacterons d\'ici quelques jours ouvrables pour planifier la clinic. Tu vas recevoir une confirmation par e-mail.' },
+    formInvalid: 'Indique ton nom et une adresse électronique valide.',
+    formError: 'L\'envoi n\'a pas fonctionné. Réessaie, ou envoie un courriel à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
+    formDone: { wachtlijst: 'Merci ! Tu es sur la liste et nous te préviendrons en priorité des nouvelles dates. Tu vas recevoir une confirmation par courriel.',
+                groep: 'Merci ! Nous te contacterons d\'ici quelques jours ouvrables pour planifier la clinic. Tu vas recevoir une confirmation par courriel.' },
     mailSubject: { wachtlijst: 'Liste d\'attente ThermoClinics', groep: 'Demande de clinic de groupe' },
     closeMessage: 'Fermer le message'
   }
