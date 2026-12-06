@@ -15,6 +15,7 @@ shared/
   style.css        ← alle opmaak (CSS), voor alle talen
   app.js           ← alle code (agenda + testimonials), voor alle talen
 images/            ← logo's en foto's
+public/            ← _redirects (oude adressen doorsturen) en 404.html (pagina niet gevonden)
 instructors/       ← één map per instructeur (foto + info.txt), zie instructors/LEES-MIJ.md
 dist/              ← het eindresultaat (wordt automatisch gegenereerd, hier niets aanpassen)
 ```
