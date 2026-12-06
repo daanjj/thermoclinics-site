@@ -176,7 +176,12 @@ h2{font-family:var(--font-display);font-weight:800;font-stretch:92%;font-size:cl
 .why .fact span{font-size:.92rem;color:#b9c2cc}
 
 /* praktisch */
-.prak .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+/* Kop, lijst en inschrijfkaart als losse grid-vakken: op desktop staat de kaart
+   naast kop + lijst, op smalle schermen direct onder de kop (zie responsive). */
+.prak .wrap{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"head signup" "list signup";column-gap:56px;align-items:start}
+.prak-head{grid-area:head}
+.prak-list{grid-area:list}
+.prak .signup{grid-area:signup}
 .prak ul{list-style:none;margin-top:8px}
 .prak li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:.98rem}
 .prak li b{font-weight:600}
@@ -239,6 +244,7 @@ footer li{margin-bottom:8px}
 @media(max-width:960px){.nav{gap:10px}.nav ul{gap:8px}}
 @media(max-width:920px){
   .hero .wrap,.why .wrap,.prak .wrap,.tool .wrap{grid-template-columns:1fr}
+  .prak .wrap{grid-template-areas:"head" "signup" "list";row-gap:20px}
   .stats .wrap{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(3){border-left:0}
   .stat{border-top:1px solid var(--line)}
