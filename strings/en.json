@@ -88,7 +88,7 @@
 
   "agenda_eyebrow": "Scheduled clinics",
   "agenda_title": "Upcoming ThermoClinics",
-  "agenda_intro": "The dates come live from our calendar. Don't see your date? Email us and we'll plan one by arrangement, including weekdays during the day or in the evening.",
+  "agenda_intro": "The dates come live from our calendar. Don't see your date? Send an email to <a href=\"mailto:info@thermoclinics.nl\">info@thermoclinics.nl</a> and we'll plan one by arrangement, including weekdays during the day or in the evening.",
   "agenda_loading": "Loading calendar…",
   "agenda_note": "Maximum 15 participants per clinic. Once full, it's full.",
   "waitlist_title": "No date that suits you?",
