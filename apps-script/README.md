@@ -10,7 +10,9 @@ The website has two forms of its own:
 `WebForms.js` in this folder receives these submissions and adds them to the central Sheet,
 in the tabs **Wachtlijst** and **Groepsaanvragen**. For each group request,
 info@thermoclinics.nl gets an email (sent from the info@ alias when available); replying to
-it goes straight to the requester. Every submission is also written to the project's log
+it goes straight to the requester. Everyone who joins the waiting list gets a short
+confirmation email in the language of the page (Dutch, English or French), from the same
+address; replies to it land in the info@ inbox. Every submission is also written to the project's log
 document.
 
 Until the script is connected, submitting a form opens an email to info@thermoclinics.nl
@@ -65,6 +67,19 @@ A web app runs on a fixed version. So after `clasp push`, choose **Deploy → Ma
 deployments → pencil icon → Version: New version → Deploy** in the editor. The URL stays the
 same; nothing needs to change on the website. Changes to the rest of the project (triggers,
 menu) don't affect the web app, and vice versa.
+
+## Waiting list confirmation email
+
+The texts are in `WEBFORMS_WAITLIST_MAIL` at the top of `WebForms.js`; change them there and
+redeploy (see above). Set `WEBFORMS_WAITLIST_CONFIRM` to `false` to stop sending them.
+
+- The email greets the visitor by first name and repeats the preferred location, but only
+  when these look like a plain name or place. Anything else (links, odd characters) is left
+  out, so nobody can use the form to send their own text from our address.
+- At most `WEBFORMS_CONFIRM_DAILY_MAX` (100) confirmations go out per day. Signups beyond
+  that are still stored, just without an email, and the log notes it.
+- The email says that people can reply to be taken off the list. Removing them is manual:
+  delete their row in the Wachtlijst tab.
 
 ## Privacy
 
