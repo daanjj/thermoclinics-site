@@ -1,18 +1,20 @@
-/**
- * ThermoClinics: ontvangt de wachtlijst- en groepsformulieren van de website
- * en zet ze in de centrale Google Sheet. Zie apps-script/LEES-MIJ.md voor het
- * installeren (eenmalig, ca. 10 minuten).
- *
- * Per formulier een eigen tabblad; het tabblad wordt vanzelf aangemaakt bij
- * de eerste inzending:
- *   - "Wachtlijst":       Tijdstip, Naam, E-mail, Voorkeurslocatie, Taal
- *   - "Groepsaanvragen":  Tijdstip, Naam, E-mail, Club of organisatie, Aantal deelnemers, Taal
- * Bij elke groepsaanvraag gaat er een mail naar WEBFORMS_NOTIFY_EMAIL (beantwoorden
- * gaat direct naar de aanvrager).
- */
-
-// ID van de centrale Sheet: het lange stuk in de adresbalk tussen /d/ en /edit.
-const WEBFORMS_SPREADSHEET_ID = 'PLAK_HIER_HET_ID_VAN_DE_SHEET';
+// --- WebForms.js ---
+//
+// Ontvangt de twee formulieren op thermoclinics.nl (wachtlijst en groepsaanvraag)
+// en zet ze in de centrale Sheet waaraan dit script gebonden is.
+// Hoort in het ThermoClinicEventsAdmin-project, naast Constants.js en Utils.js;
+// gebruikt EMAIL_SENDER_ALIAS, FALLBACK_EMAIL_SENDER_NAME, logMessage en flushLogs daaruit.
+// Installeren en publiceren als web-app: zie LEES-MIJ.md in deze map
+// (thermoclinics-site/apps-script/).
+//
+// Per formulier een eigen tabblad, dat bij de eerste inzending vanzelf wordt aangemaakt:
+//   - "Wachtlijst":       Tijdstip, Naam, E-mail, Voorkeurslocatie, Taal
+//   - "Groepsaanvragen":  Tijdstip, Naam, E-mail, Club of organisatie, Aantal deelnemers, Taal
+// Bij elke groepsaanvraag gaat er een mail naar WEBFORMS_NOTIFY_EMAIL, verstuurd vanaf
+// EMAIL_SENDER_ALIAS; "Beantwoorden" gaat direct naar de aanvrager.
+//
+// Alle namen in dit bestand (behalve doPost en doGet, die Google voorschrijft) beginnen met
+// WEBFORMS of webforms, zodat ze niet botsen met de rest van het project.
 
 // Wie een mail krijgt bij een groepsaanvraag. Leeg ('') = geen mail.
 const WEBFORMS_NOTIFY_EMAIL = 'info@thermoclinics.nl';
@@ -53,18 +55,17 @@ function doPost(e) {
 
   // Dezelfde inzending (formulier + e-mail) binnen 10 minuten maar één keer opslaan.
   const cache = CacheService.getScriptCache();
-  const key = p.type + ':' + email;
+  const key = 'webforms:' + p.type + ':' + email;
   if (cache.get(key)) return webformsJson({ ok: true });
-  cache.put(key, '1', 600);
 
   const row = p.type === 'groep'
     ? [new Date(), name, email, club, count ? Number(count) : '', lang]
     : [new Date(), name, email, location, lang];
 
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
   try {
-    const ss = SpreadsheetApp.openById(WEBFORMS_SPREADSHEET_ID);
+    lock.waitLock(10000);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
     let sheet = ss.getSheetByName(form.tab);
     if (!sheet) {
       sheet = ss.insertSheet(form.tab);
@@ -72,30 +73,44 @@ function doPost(e) {
       sheet.setFrozenRows(1);
     }
     sheet.appendRow(row.map(webformsSafeCell));
+  } catch (err) {
+    logMessage(`WebForms FOUT bij opslaan (${form.tab}, ${email}): ${err}`);
+    flushLogs();
+    return webformsJson({ ok: false, error: 'save' });
   } finally {
     lock.releaseLock();
   }
+  cache.put(key, '1', 600);
 
   if (p.type === 'groep' && WEBFORMS_NOTIFY_EMAIL) {
-    MailApp.sendEmail({
-      to: WEBFORMS_NOTIFY_EMAIL,
-      replyTo: email,
-      subject: 'Groepsclinic aangevraagd: ' + (club || name),
-      body: 'Nieuwe aanvraag via de website:\n\n'
-        + 'Naam: ' + name + '\n'
-        + 'E-mail: ' + email + '\n'
-        + 'Club of organisatie: ' + (club || '-') + '\n'
-        + 'Aantal deelnemers: ' + (count || '-') + '\n'
-        + 'Taal van de pagina: ' + (lang || '-') + '\n\n'
-        + 'Beantwoord deze mail om direct te reageren. '
-        + 'Alle aanvragen staan in het tabblad "' + form.tab + '".',
-    });
+    try {
+      const options = { name: FALLBACK_EMAIL_SENDER_NAME, replyTo: email };
+      if (GmailApp.getAliases().includes(EMAIL_SENDER_ALIAS)) options.from = EMAIL_SENDER_ALIAS;
+      GmailApp.sendEmail(
+        WEBFORMS_NOTIFY_EMAIL,
+        'Groepsclinic aangevraagd: ' + (club || name),
+        'Nieuwe aanvraag via de website:\n\n'
+          + 'Naam: ' + name + '\n'
+          + 'E-mail: ' + email + '\n'
+          + 'Club of organisatie: ' + (club || '-') + '\n'
+          + 'Aantal deelnemers: ' + (count || '-') + '\n'
+          + 'Taal van de pagina: ' + (lang || '-') + '\n\n'
+          + 'Beantwoord deze mail om direct te reageren. '
+          + 'Alle aanvragen staan in het tabblad "' + form.tab + '".',
+        options
+      );
+    } catch (err) {
+      // De aanvraag staat al in de Sheet; een mislukte melding mag de bezoeker niet storen.
+      logMessage(`WebForms WAARSCHUWING: melding groepsaanvraag (${email}) niet verstuurd: ${err}`);
+    }
   }
 
+  logMessage(`WebForms: ${form.tab} + ${email}`);
+  flushLogs();
   return webformsJson({ ok: true });
 }
 
-// Openen van de webapp-link in de browser: laat alleen zien dat hij werkt.
+// Openen van de web-app-link in de browser: laat alleen zien dat hij werkt.
 function doGet() {
   return ContentService.createTextOutput('ThermoClinics formulieren: actief.');
 }

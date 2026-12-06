@@ -336,8 +336,8 @@ function initLangMenu(){
    Formulieren op de pagina: wachtlijst (#wachtlijst) en groepsaanvraag (#groep)
    Werkwijze:
    1. Het formulier wordt verstuurd naar een Google Apps Script-webapp
-      (apps-script/formulieren.gs), die de inzending in de centrale Sheet
-      zet (tabbladen "Wachtlijst" en "Groepsaanvragen") en bij een
+      (apps-script/WebForms.js, in het project van de centrale Sheet), die de inzending
+      in de Sheet zet (tabbladen "Wachtlijst" en "Groepsaanvragen") en bij een
       groepsaanvraag een mail stuurt. Installeren: apps-script/LEES-MIJ.md.
    2. Plak de webapp-URL (eindigt op /exec) hieronder bij FORMS_ENDPOINT.
       Zolang die leeg is, opent versturen een e-mail aan info@ met de
