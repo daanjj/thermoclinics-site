@@ -16,6 +16,7 @@ shared/
   app.js           ← alle code (agenda + testimonials), voor alle talen
 images/            ← logo's en foto's
 public/            ← _redirects (oude adressen doorsturen) en 404.html (pagina niet gevonden)
+apps-script/       ← script dat de wachtlijst en groepsaanvragen in de Sheet zet, zie apps-script/LEES-MIJ.md
 instructors/       ← één map per instructeur (foto + info.txt), zie instructors/LEES-MIJ.md
 dist/              ← het eindresultaat (wordt automatisch gegenereerd, hier niets aanpassen)
 ```
@@ -92,13 +93,11 @@ dagelijks tekstonderhoud.
 - `FORM_URL`               -> link naar het inschrijf-Form
 - `FORM_PREFILL_BASE` + `FORM_ENTRY` -> link die de gekozen clinic voorselecteert
 - `TESTIMONIALS_TSV_URL`   -> gepubliceerde TSV van het tabblad "Goedgekeurd"
+- `FORMS_ENDPOINT`         -> webapp-URL van het script dat de wachtlijst en de
+  groepsaanvragen in de Sheet zet. Installeren: zie `apps-script/LEES-MIJ.md`.
 
 De open clinics uit `CLINICS_TSV_URL` verschijnen op drie plekken: in de agenda, als
 "Eerstvolgende open clinic" bovenaan de pagina en als lijstje in de inschrijfkaart.
-
-## Groepsclinics (bovenin `build.js`)
-- `GROUP_URL` -> waar de knoppen "Clinic voor je club of team" naartoe gaan. Nu een
-  e-mail aan info@thermoclinics.nl; vervang door de link naar het groepsformulier.
 
 ## Frans toevoegen (later)
 

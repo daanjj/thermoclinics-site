@@ -13,10 +13,6 @@ const INSTRUCTORS_DIR = path.join(ROOT, "instructors");
 const PHOTO_RE = /^photo\.(jpe?g|png|webp|avif)$/i;
 const SITE_URL = "https://thermoclinics.nl";
 
-// Where the "clinic for your club or team" buttons go. Replace with the link to
-// the group request form; until then they open an email to info@thermoclinics.nl.
-const GROUP_URL = "mailto:info@thermoclinics.nl?subject=ThermoClinic%20voor%20onze%20groep";
-
 // To add a language: add an entry here and create strings/<code>.json
 // (copy an existing one and translate the values).
 const LANGS = [
@@ -193,9 +189,6 @@ function main() {
       lang_switcher: buildLangSwitcher(lang.code),
       team_cards: buildInstructorCards(instructors, lang.code),
       team_count: String(instructors.length),
-      group_url: escapeHtml(GROUP_URL),
-      // An email link opens the mail app; a web form opens in a new tab.
-      group_target: GROUP_URL.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"',
     };
     const all = { ...strings, ...dynamic };
 

@@ -172,6 +172,30 @@ h2{font-family:var(--font-display);font-weight:800;font-stretch:92%;font-size:cl
 .agenda-fallback{border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--ink-soft);font-size:.95rem;grid-column:1/-1}
 .agenda-note{margin-top:22px;font-size:.86rem;color:var(--ink-soft)}
 
+/* formulieren op de pagina: wachtlijst (#wachtlijst) en groepsaanvraag (#groep) */
+.leadform-wrap{margin-top:40px;scroll-margin-top:90px}
+.leadform{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 34px;box-shadow:0 12px 40px rgba(21,33,46,.06);display:grid;grid-template-columns:1fr 1.4fr;column-gap:40px;row-gap:14px;align-items:start}
+.agenda .leadform{background:var(--paper)}
+.lf-head{grid-row:1/5}
+.lf-head h3{font-family:var(--font-display);font-weight:800;font-size:1.3rem;margin-bottom:8px}
+.lf-head p{color:var(--ink-soft);font-size:.97rem}
+.lf-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lf-fields label{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:600}
+.lf-fields label em{font-style:normal;font-weight:400;color:var(--ink-soft)}
+.lf-fields input{font:inherit;font-weight:400;font-size:1rem;padding:11px 14px;border:1px solid #cfc9bf;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.lf-fields input:focus{outline:3px solid rgba(0,147,214,.35);border-color:var(--cool)}
+.leadform .btn{justify-self:start;cursor:pointer;font-size:1rem}
+.leadform .btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+.lf-privacy{font-size:.8rem;color:var(--ink-soft)}
+.lf-status{font-size:.95rem;font-weight:600}
+.lf-status:empty{display:none}
+.lf-status a{color:inherit}
+.lf-success{color:#1f7a4a}
+.lf-error{color:var(--hot-deep)}
+.lf-done .lf-fields,.lf-done .btn,.lf-done .lf-privacy{display:none}
+/* lokveld tegen spam: buiten beeld, niet met display:none zodat bots het wel zien */
+.lf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
 /* waarom: ingetogen donker blok */
 .why{background:var(--ink);color:#e9ecef;padding:96px 0}
 .why .eyebrow{color:var(--warm)}
@@ -270,6 +294,9 @@ footer li{margin-bottom:8px}
   .steps{grid-template-columns:1fr;gap:36px}
   .steps::before{left:26px;right:auto;top:8%;bottom:8%;width:6px;height:auto;background:linear-gradient(180deg,var(--cool),var(--warm),var(--hot))}
   .cards,.who,.events{grid-template-columns:1fr}
+  .leadform{grid-template-columns:1fr;padding:24px}
+  .lf-head{grid-row:auto}
+  .leadform .btn{justify-self:stretch;text-align:center}
   .photoband{grid-template-columns:1fr}
   .ph-square{aspect-ratio:3/2}
   footer .wrap{grid-template-columns:1fr}
@@ -277,6 +304,7 @@ footer li{margin-bottom:8px}
   .team-card,.team-n4 .team-card{flex-basis:calc((100% - 24px) / 2)}
 }
 @media(max-width:600px){
+  .lf-fields{grid-template-columns:1fr}
   .team{gap:16px}
   .team-card,.team-n4 .team-card{flex-basis:100%;grid-template-columns:88px minmax(0,1fr);column-gap:16px;align-items:center;padding:18px}
   .team-photo{width:88px;border-radius:12px}

@@ -14,7 +14,13 @@ const i18n = {
     testimonialBy: 'Deelnemer ThermoClinic',
     prevQuote: 'Vorige quote',
     nextQuote: 'Volgende quote',
-    nextClinic: 'Eerstvolgende open clinic:'
+    nextClinic: 'Eerstvolgende open clinic:',
+    formSending: 'Versturen…',
+    formInvalid: 'Vul je naam en een geldig e-mailadres in.',
+    formError: 'Versturen is niet gelukt. Probeer het nog eens, of mail naar <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
+    formDone: { wachtlijst: 'Dank je! Je staat op de lijst en hoort het als eerste zodra er nieuwe data zijn.',
+                groep: 'Dank je! We nemen binnen een paar werkdagen contact met je op om de clinic te plannen.' },
+    mailSubject: { wachtlijst: 'Wachtlijst ThermoClinics', groep: 'Aanvraag groepsclinic' }
   },
   en: {
     noClinics: 'There are no open clinics scheduled right now. Email <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> to arrange one for your group or club.',
@@ -26,7 +32,13 @@ const i18n = {
     testimonialBy: 'ThermoClinic participant',
     prevQuote: 'Previous quote',
     nextQuote: 'Next quote',
-    nextClinic: 'Next open clinic:'
+    nextClinic: 'Next open clinic:',
+    formSending: 'Sending…',
+    formInvalid: 'Please enter your name and a valid email address.',
+    formError: 'Sending didn\'t work. Please try again, or email <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
+    formDone: { wachtlijst: 'Thank you! You\'re on the list and will be the first to hear about new dates.',
+                groep: 'Thank you! We\'ll get in touch within a few working days to plan the clinic.' },
+    mailSubject: { wachtlijst: 'ThermoClinics waiting list', groep: 'Group clinic request' }
   },
   fr: {
     noClinics: 'Aucune clinic ouverte n\'est prévue pour le moment. Envoie un e-mail à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> pour en organiser une pour ton groupe ou ton club.',
@@ -38,7 +50,13 @@ const i18n = {
     testimonialBy: 'Participant ThermoClinic',
     prevQuote: 'Citation précédente',
     nextQuote: 'Citation suivante',
-    nextClinic: 'Prochaine clinic ouverte :'
+    nextClinic: 'Prochaine clinic ouverte :',
+    formSending: 'Envoi…',
+    formInvalid: 'Indique ton nom et une adresse e-mail valide.',
+    formError: 'L\'envoi n\'a pas fonctionné. Réessaie, ou envoie un e-mail à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a>.',
+    formDone: { wachtlijst: 'Merci ! Tu es sur la liste et nous te préviendrons en priorité des nouvelles dates.',
+                groep: 'Merci ! Nous te contacterons d\'ici quelques jours ouvrables pour planifier la clinic.' },
+    mailSubject: { wachtlijst: 'Liste d\'attente ThermoClinics', groep: 'Demande de clinic de groupe' }
   }
 };
 const t = i18n[document.documentElement.lang] ?? i18n.nl;
@@ -313,6 +331,79 @@ function initLangMenu(){
     });
   });
 }
+
+/* ============================================================
+   Formulieren op de pagina: wachtlijst (#wachtlijst) en groepsaanvraag (#groep)
+   Werkwijze:
+   1. Het formulier wordt verstuurd naar een Google Apps Script-webapp
+      (apps-script/formulieren.gs), die de inzending in de centrale Sheet
+      zet (tabbladen "Wachtlijst" en "Groepsaanvragen") en bij een
+      groepsaanvraag een mail stuurt. Installeren: apps-script/LEES-MIJ.md.
+   2. Plak de webapp-URL (eindigt op /exec) hieronder bij FORMS_ENDPOINT.
+      Zolang die leeg is, opent versturen een e-mail aan info@ met de
+      ingevulde gegevens, zodat de formulieren nu al werken.
+   Spam: een onzichtbaar lokveld ("website") en de tijd sinds het laden
+   van de pagina gaan mee; het script negeert inzendingen met een ingevuld
+   lokveld of die binnen 3 seconden verstuurd zijn.
+   Umami: na een gelukte inzending het event waitlist_submit of group_submit.
+   ============================================================ */
+const FORMS_ENDPOINT = '';
+const PAGE_LOADED_AT = Date.now();
+
+function initLeadForms(){
+  document.querySelectorAll('form.leadform').forEach((form) => {
+    const status = form.querySelector('.lf-status');
+    const button = form.querySelector('button[type=submit]');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const kind = form.dataset.form;                 // 'wachtlijst' of 'groep'
+      const data = new FormData(form);
+      const name = (data.get('name') || '').trim();
+      const email = (data.get('email') || '').trim();
+      if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        status.className = 'lf-status lf-error';
+        status.textContent = t.formInvalid;
+        return;
+      }
+      data.set('type', kind);
+      data.set('lang', document.documentElement.lang || 'nl');
+      data.set('t', String(Date.now() - PAGE_LOADED_AT));
+
+      if(!FORMS_ENDPOINT){ mailFallback(kind, data); return; }
+
+      button.disabled = true;
+      status.className = 'lf-status';
+      status.textContent = t.formSending;
+      try{
+        // URL-encoded body: een "simple request", dus geen CORS-preflight
+        // nodig richting script.google.com.
+        const res = await fetch(FORMS_ENDPOINT, { method: 'POST', body: new URLSearchParams(data) });
+        const json = await res.json();
+        if(!json.ok) throw new Error(json.error || 'error');
+        form.classList.add('lf-done');
+        status.className = 'lf-status lf-success';
+        status.textContent = t.formDone[kind];
+        track(kind === 'groep' ? 'group_submit' : 'waitlist_submit',
+          kind === 'groep' ? { count: data.get('count') || '' } : {});
+      }catch(err){
+        button.disabled = false;
+        status.className = 'lf-status lf-error';
+        status.innerHTML = t.formError;
+      }
+    });
+  });
+}
+
+// Zonder FORMS_ENDPOINT: open een e-mail met de ingevulde gegevens.
+function mailFallback(kind, data){
+  const lines = [['name', 'Naam'], ['email', 'E-mail'], ['club', 'Club'], ['count', 'Aantal']]
+    .filter(([k]) => data.get(k))
+    .map(([k, label]) => label + ': ' + data.get(k));
+  location.href = 'mailto:info@thermoclinics.nl?subject=' + encodeURIComponent(t.mailSubject[kind])
+    + '&body=' + encodeURIComponent(lines.join('\n'));
+}
+
+initLeadForms();
 
 /* ============================================================
    Umami: sectie-zichtbaarheid + scroll-diepte
