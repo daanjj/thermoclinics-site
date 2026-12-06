@@ -13,7 +13,8 @@ const i18n = {
     signUp: 'Schrijf je in &rarr;',
     testimonialBy: 'Deelnemer ThermoClinic',
     prevQuote: 'Vorige quote',
-    nextQuote: 'Volgende quote'
+    nextQuote: 'Volgende quote',
+    nextClinic: 'Eerstvolgende open clinic:'
   },
   en: {
     noClinics: 'There are no open clinics scheduled right now. Email <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> to arrange one for your group or club.',
@@ -24,7 +25,20 @@ const i18n = {
     signUp: 'Sign up &rarr;',
     testimonialBy: 'ThermoClinic participant',
     prevQuote: 'Previous quote',
-    nextQuote: 'Next quote'
+    nextQuote: 'Next quote',
+    nextClinic: 'Next open clinic:'
+  },
+  fr: {
+    noClinics: 'Aucune clinic ouverte n\'est prévue pour le moment. Envoie un e-mail à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> pour en organiser une pour ton groupe ou ton club.',
+    calendarError: 'L\'agenda ne peut pas être chargé pour le moment. Envoie un e-mail à <a href="mailto:info@thermoclinics.nl">info@thermoclinics.nl</a> pour connaître les prochaines dates.',
+    locale: 'fr-FR',
+    seats: n => n + ' place' + (n === 1 ? '' : 's') + ' libre' + (n === 1 ? '' : 's'),
+    full: 'Complet',
+    signUp: 'Je m\'inscris &rarr;',
+    testimonialBy: 'Participant ThermoClinic',
+    prevQuote: 'Citation précédente',
+    nextQuote: 'Citation suivante',
+    nextClinic: 'Prochaine clinic ouverte :'
   }
 };
 const t = i18n[document.documentElement.lang] ?? i18n.nl;
@@ -55,45 +69,78 @@ const MAX_EVENTS = 6;
 async function loadClinics(){
   const box = document.getElementById('events');
   const fallback = document.getElementById('agenda-fallback');
+  let clinics;
   try{
     const res = await fetch(CLINICS_TSV_URL);
     if(!res.ok) throw new Error(res.status);
-    const rows = parseTSV(await res.text()).slice(1)        // kop overslaan
+    clinics = parseTSV(await res.text()).slice(1)           // kop overslaan
       .filter(r => r[0] && r[0].trim())                     // lege regels weg
-      .slice(0, MAX_EVENTS);
-    if(rows.length === 0){
-      fallback.innerHTML = t.noClinics;
-      return;
-    }
-    const fmtDate = new Intl.DateTimeFormat(t.locale,{weekday:'short',day:'numeric',month:'long'});
-    box.innerHTML = rows.map(r => {
-      const date  = (r[0]||'').trim();
-      const time  = (r[1]||'').trim();
-      const loc   = (r[2]||'').trim();
-      const n     = parseInt(r[3], 10);
-      const label = (r[4]||'').trim();   // exacte keuzetekst voor het formulier
-      const hasSeats = !isNaN(n) && n > 0;
-      const when = fmtDate.format(new Date(date + 'T12:00:00')) + (time ? ' &middot; ' + esc(time) : '');
-      const seats = isNaN(n) ? '' : (hasSeats ? t.seats(n) : t.full);
-      const seatLine = seats ? '<div class="eloc">' + seats + '</div>' : '';
-      // Prefill alleen bij een open clinic met vrije plekken; anders de gewone link.
-      const link = (label && hasSeats)
-        ? FORM_PREFILL_BASE + '&' + FORM_ENTRY + '=' + encodeURIComponent(label)
-        : FORM_URL;
-      return '<div class="event">'
-        + '<div class="edate">' + when + '</div>'
-        + '<div class="etitle">' + (loc ? esc(loc) : 'ThermoClinic') + '</div>'
-        + seatLine
-        + '<div class="ebtn"><a href="' + esc(link) + '" target="_blank" rel="noopener"'
-        // Umami-klikevent: telt hoe vaak iemand vanuit de agenda naar het formulier gaat.
-        + ' data-umami-event="signup_click" data-umami-event-button="agenda"'
-        + ' data-umami-event-clinic="' + esc(date + (loc ? ' ' + loc : '')).replace(/"/g, '&quot;') + '">'
-        + t.signUp + '</a></div>'
-        + '</div>';
-    }).join('');
+      .slice(0, MAX_EVENTS)
+      .map(toClinic);
   }catch(err){
     fallback.innerHTML = t.calendarError;
+    return;
   }
+  if(clinics.length === 0){
+    fallback.innerHTML = t.noClinics;
+    return;
+  }
+  box.innerHTML = clinics.map(c => {
+    const seatLine = c.seats ? '<div class="eloc">' + c.seats + '</div>' : '';
+    return '<div class="event">'
+      + '<div class="edate">' + c.when + '</div>'
+      + '<div class="etitle">' + (c.loc ? esc(c.loc) : 'ThermoClinic') + '</div>'
+      + seatLine
+      + '<div class="ebtn">' + signupLink(c, 'agenda', t.signUp) + '</div>'
+      + '</div>';
+  }).join('');
+
+  // Dezelfde open clinics ook in de inschrijfkaart (#praktisch) en de
+  // eerstvolgende in de hero, zodat de datums staan waar de knoppen heen wijzen.
+  const open = clinics.filter(c => c.hasSeats);
+  const list = document.getElementById('signup-dates');
+  if(list && open.length){
+    list.innerHTML = open.map(c => '<li>' + signupLink(c, 'praktisch',
+      '<span class="sd-when">' + c.when + '</span>'
+      + '<span class="sd-loc">' + esc(c.loc || 'ThermoClinic') + (c.seats ? ' &middot; ' + c.seats : '') + '</span>'
+      + '<span class="sd-go" aria-hidden="true">&rarr;</span>') + '</li>').join('');
+    list.hidden = false;
+  }
+  const next = document.getElementById('hero-next');
+  if(next && open.length){
+    const c = open[0];
+    next.innerHTML = '<span class="hn-label">' + t.nextClinic + '</span> '
+      + signupLink(c, 'hero_next', c.when + (c.loc ? ' &middot; ' + esc(c.loc) : '')
+        + (c.seats ? ' &middot; ' + c.seats : '') + ' &rarr;');
+    next.hidden = false;
+  }
+}
+
+// Eén regel uit de Sheet omzetten naar een clinic-object.
+function toClinic(r){
+  const date  = (r[0]||'').trim();
+  const time  = (r[1]||'').trim();
+  const loc   = (r[2]||'').trim();
+  const n     = parseInt(r[3], 10);
+  const label = (r[4]||'').trim();   // exacte keuzetekst voor het formulier
+  const hasSeats = !isNaN(n) && n > 0;
+  const fmtDate = new Intl.DateTimeFormat(t.locale,{weekday:'short',day:'numeric',month:'long'});
+  const when = fmtDate.format(new Date(date + 'T12:00:00')) + (time ? ' &middot; ' + esc(time) : '');
+  const seats = isNaN(n) ? '' : (hasSeats ? t.seats(n) : t.full);
+  // Prefill alleen bij een open clinic met vrije plekken; anders de gewone link.
+  const link = (label && hasSeats)
+    ? FORM_PREFILL_BASE + '&' + FORM_ENTRY + '=' + encodeURIComponent(label)
+    : FORM_URL;
+  return { date, loc, when, seats, hasSeats, link };
+}
+
+// Inschrijflink naar het formulier, met Umami-klikevent: telt hoe vaak iemand
+// vanaf welke plek (button) voor welke clinic naar het formulier gaat.
+function signupLink(c, button, inner){
+  return '<a href="' + esc(c.link) + '" target="_blank" rel="noopener"'
+    + ' data-umami-event="signup_click" data-umami-event-button="' + button + '"'
+    + ' data-umami-event-clinic="' + esc(c.date + (c.loc ? ' ' + c.loc : '')).replace(/"/g, '&quot;') + '">'
+    + inner + '</a>';
 }
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 loadClinics();
@@ -284,14 +331,19 @@ function initSectionTracking(){
   const sections = document.querySelectorAll('main section[id]');
   if(!sections.length || !('IntersectionObserver' in window)) return;
   const seen = new Set();
+  // Een sectie telt als gezien zodra 40% ervan in beeld is, óf (bij secties
+  // die hoger zijn dan het scherm, vooral op telefoons) zodra ze de helft van
+  // het scherm vullen. Alleen 40% zou lange secties op mobiel nooit tellen.
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if(entry.isIntersecting && !seen.has(entry.target.id)){
+      if(!entry.isIntersecting || seen.has(entry.target.id)) return;
+      const fillsHalfScreen = entry.intersectionRect.height >= window.innerHeight * 0.5;
+      if(entry.intersectionRatio >= 0.4 || fillsHalfScreen){
         seen.add(entry.target.id);
         track('section_view', { section: entry.target.id });
       }
     });
-  }, { threshold: 0.4 });
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
   sections.forEach((s) => observer.observe(s));
 }
 

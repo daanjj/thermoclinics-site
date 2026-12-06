@@ -16,7 +16,7 @@
   "hero_title": "Weet hoe warm je het écht krijgt",
   "hero_lead": "Tijdens een ThermoClinic meet je met een CORE-sensor live je eigen kerntemperatuur terwijl je sport. Je ziet wat inspanning met je lichaam doet, en je leert hoe je hitteletsel herkent, behandelt en voorkomt.",
   "hero_cta_signup": "Schrijf je in · €45",
-  "hero_cta_expect": "Wat kun je verwachten?",
+  "hero_cta_group": "Clinic voor je club of team",
   "hero_note": "Max <strong>15 deelnemers</strong> per clinic. Ook op locatie voor loopgroepen en verenigingen.",
 
   "chart_fig_aria": "Voorbeeldgrafiek van kerntemperatuur tijdens inspanning",
@@ -72,6 +72,7 @@
   "who2_title": "Loopgroepen en verenigingen",
   "who2_text": "Vanaf vijf deelnemers komen we naar jouw club. Locatie, datum en tijdstip in overleg, ook doordeweeks overdag of 's avonds.",
   "who2_price": "Groepstarief op aanvraag",
+  "who2_cta": "Vraag een groepsclinic aan →",
   "who3_title": "Evenementorganisaties",
   "who3_text": "Bereid je deelnemers voor op warme edities en versterk je veiligheidsbeleid. Zie ook <a href=\"https://www.hittebewustsporten.nl\">hittebewustsporten.nl</a> voor advies aan organisaties.",
   "who3_price": "Maatwerk in overleg",
@@ -117,8 +118,9 @@
   "prak_item6_label": "Planning",
   "prak_item6_value": "Ook doordeweeks overdag of 's avonds mogelijk",
   "signup_title": "Schrijf je in voor een ThermoClinic",
-  "signup_text": "Staat jouw gewenste datum er niet bij, of kom je met een groep? Mail naar <a href=\"mailto:info@thermoclinics.nl\">info@thermoclinics.nl</a>, dan plannen we in overleg een locatie en tijdstip.",
+  "signup_text": "Staat jouw datum er niet bij? Mail naar <a href=\"mailto:info@thermoclinics.nl\">info@thermoclinics.nl</a>. Kom je met een groep? Dan plannen we een eigen clinic op jullie locatie.",
   "signup_btn": "Naar het inschrijfformulier",
+  "signup_group_btn": "Clinic voor je club, loopgroep of bedrijf",
   "signup_alt": "",
 
   "tool_eyebrow": "Gratis webapp",

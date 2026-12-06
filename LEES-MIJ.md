@@ -93,6 +93,13 @@ dagelijks tekstonderhoud.
 - `FORM_PREFILL_BASE` + `FORM_ENTRY` -> link die de gekozen clinic voorselecteert
 - `TESTIMONIALS_TSV_URL`   -> gepubliceerde TSV van het tabblad "Goedgekeurd"
 
+De open clinics uit `CLINICS_TSV_URL` verschijnen op drie plekken: in de agenda, als
+"Eerstvolgende open clinic" bovenaan de pagina en als lijstje in de inschrijfkaart.
+
+## Groepsclinics (bovenin `build.js`)
+- `GROUP_URL` -> waar de knoppen "Clinic voor je club of team" naartoe gaan. Nu een
+  e-mail aan info@thermoclinics.nl; vervang door de link naar het groepsformulier.
+
 ## Frans toevoegen (later)
 
 Een ontwikkelaar maakt dan `strings/fr.json` (een kopie van `nl.json` met vertaalde

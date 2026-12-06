@@ -16,7 +16,7 @@
   "hero_title": "Découvre à quel point ton corps chauffe vraiment",
   "hero_lead": "Lors d'une ThermoClinic, tu mesures en direct ta température interne avec un capteur CORE pendant que tu fais du sport. Tu vois ce que l'effort fait à ton corps, et tu apprends à reconnaître, traiter et prévenir les accidents liés à la chaleur.",
   "hero_cta_signup": "Inscris-toi · 45 €",
-  "hero_cta_expect": "Ce qui t'attend",
+  "hero_cta_group": "Clinic pour ton club ou ton équipe",
   "hero_note": "Max <strong>15 participants</strong> par clinic. Également sur place pour les groupes de course et les clubs.",
 
   "chart_fig_aria": "Graphique d'exemple de température interne pendant l'effort",
@@ -72,6 +72,7 @@
   "who2_title": "Groupes de course et clubs d'athlétisme",
   "who2_text": "À partir de cinq participants, nous venons dans ton club. Lieu, date et horaire à convenir ensemble, aussi en semaine, en journée ou en soirée.",
   "who2_price": "Tarif de groupe sur demande",
+  "who2_cta": "Demander une clinic de groupe →",
   "who3_title": "Organisateurs d'événements",
   "who3_text": "Prépare tes participants aux éditions chaudes et renforce ta politique de sécurité. Consulte aussi <a href=\"https://www.hittebewustsporten.nl/fr/\">hittebewustsporten.nl</a> pour des conseils aux organisateurs.",
   "who3_price": "Sur mesure, selon accord",
@@ -117,8 +118,9 @@
   "prak_item6_label": "Planification",
   "prak_item6_value": "Également possible en semaine, en journée ou en soirée",
   "signup_title": "Inscris-toi à une ThermoClinic",
-  "signup_text": "Tu ne vois pas la date souhaitée, ou tu viens en groupe ? Envoie-nous un e-mail à <a href=\"mailto:info@thermoclinics.nl\">info@thermoclinics.nl</a> et nous conviendrons ensemble d'un lieu et d'un horaire.",
+  "signup_text": "Aucune date ne te convient ? Envoie un e-mail à <a href=\"mailto:info@thermoclinics.nl\">info@thermoclinics.nl</a>. Tu viens en groupe ? Nous organisons alors une clinic rien que pour vous, chez vous.",
   "signup_btn": "Aller au formulaire d'inscription",
+  "signup_group_btn": "Clinic pour ton club, groupe de course ou entreprise",
   "signup_alt": "",
 
   "tool_eyebrow": "Application web gratuite",

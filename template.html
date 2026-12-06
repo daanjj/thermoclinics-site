@@ -45,8 +45,10 @@
       <p class="lead">{{hero_lead}}</p>
       <div class="cta-row">
         <a class="btn btn-hot" href="#praktisch" data-umami-event="signup_jump" data-umami-event-button="hero">{{hero_cta_signup}}</a>
-        <a class="btn btn-ghost" href="#clinic">{{hero_cta_expect}}</a>
+        <a class="btn btn-ghost" href="{{group_url}}"{{group_target}} data-umami-event="group_click" data-umami-event-button="hero">{{hero_cta_group}}</a>
       </div>
+      <!-- Eerstvolgende open clinic: wordt door app.js gevuld uit dezelfde agenda-Sheet; blijft verborgen als er niets gepland is. -->
+      <p class="hero-next" id="hero-next" hidden></p>
       <p class="hero-note">{{hero_note}}</p>
     </div>
 
@@ -194,6 +196,7 @@
         <h3>{{who2_title}}</h3>
         <p>{{who2_text}}</p>
         <span class="price">{{who2_price}}</span>
+        <a class="card-cta" href="{{group_url}}"{{group_target}} data-umami-event="group_click" data-umami-event-button="voorwie">{{who2_cta}}</a>
       </div>
       <div class="card">
         <h3>{{who3_title}}</h3>
@@ -296,8 +299,11 @@
     </ul>
     <div class="signup">
       <h3>{{signup_title}}</h3>
+      <!-- Open clinics met directe inschrijflink: wordt door app.js gevuld uit de agenda-Sheet. -->
+      <ul class="signup-dates" id="signup-dates" hidden></ul>
       <p>{{signup_text}}</p>
       <a class="btn btn-hot" href="https://forms.gle/ppYkgLkQPBkrKdsA8" target="_blank" rel="noopener" data-umami-event="signup_click" data-umami-event-button="praktisch">{{signup_btn}}</a>
+      <a class="btn btn-ghost" href="{{group_url}}"{{group_target}} data-umami-event="group_click" data-umami-event-button="praktisch">{{signup_group_btn}}</a>
       <p class="alt">{{signup_alt}}</p>
     </div>
   </div>
