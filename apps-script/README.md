@@ -5,7 +5,7 @@ The website has two forms of its own:
 - **Waiting list** (below the agenda): name, email and an optional phone number and preferred location, for
   visitors who don't see a date that suits them.
 - **Group request** (below "Voor wie"): name, email and optionally phone number, club, number of
-  participants and preferred location. Newer columns (Voorkeurslocatie, then Telefoon) sit at
+  participants and preferred location. Newer columns (Voorkeurslocatie, then Telefoonnr) sit at
   the end of the tabs; in a tab made before such a column existed, the script adds its
   header itself.
 

@@ -8,9 +8,9 @@
 // (thermoclinics-site/apps-script/).
 //
 // One tab per form, created automatically on the first submission:
-//   - "Wachtlijst":       Tijdstip, Naam, E-mail, Voorkeurslocatie, Taal, Telefoon
+//   - "Wachtlijst":       Tijdstip, Naam, E-mail, Voorkeurslocatie, Taal, Telefoonnr
 //   - "Groepsaanvragen":  Tijdstip, Naam, E-mail, Club of organisatie, Aantal deelnemers, Taal,
-//                         Voorkeurslocatie, Telefoon
+//                         Voorkeurslocatie, Telefoonnr
 // A column added here later (always at the end) gets its header in an existing tab automatically.
 // Each group request sends an email to WEBFORMS_NOTIFY_EMAIL, from EMAIL_SENDER_ALIAS
 // when available; replying goes straight to the requester.
@@ -26,12 +26,12 @@ const WEBFORMS_NOTIFY_EMAIL = 'info@thermoclinics.nl';
 const WEBFORMS = {
   wachtlijst: {
     tab: 'Wachtlijst',
-    headers: ['Tijdstip', 'Naam', 'E-mail', 'Voorkeurslocatie', 'Taal', 'Telefoon'],
+    headers: ['Tijdstip', 'Naam', 'E-mail', 'Voorkeurslocatie', 'Taal', 'Telefoonnr'],
   },
   groep: {
     tab: 'Groepsaanvragen',
     headers: ['Tijdstip', 'Naam', 'E-mail', 'Club of organisatie', 'Aantal deelnemers', 'Taal',
-      'Voorkeurslocatie', 'Telefoon'],
+      'Voorkeurslocatie', 'Telefoonnr'],
   },
 };
 
