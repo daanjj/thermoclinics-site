@@ -12,7 +12,7 @@
 //   - "Groepsaanvragen":  Tijdstip, Naam, E-mail, Club of organisatie, Aantal deelnemers, Taal
 // Each group request sends an email to WEBFORMS_NOTIFY_EMAIL, from EMAIL_SENDER_ALIAS
 // when available; replying goes straight to the requester.
-// Each waiting list signup gets a confirmation email in the page language (nl, en or fr),
+// Everyone who submits a form gets a confirmation email in the page language (nl, en or fr),
 // from the same alias; replying to it reaches info@thermoclinics.nl.
 //
 // All names in this file (except doPost and doGet, which Google requires) start with
@@ -32,46 +32,82 @@ const WEBFORMS = {
   },
 };
 
-// Confirmation email for the waiting list. false = don't send.
-const WEBFORMS_WAITLIST_CONFIRM = true;
+// Confirmation email to the visitor, per form. false = don't send.
+const WEBFORMS_CONFIRM = { wachtlijst: true, groep: true };
 
 // At most this many confirmation emails per day, so the form can't be abused to send
 // mail from info@ to many addresses. Signups beyond this are still stored.
 const WEBFORMS_CONFIRM_DAILY_MAX = 100;
 
-const WEBFORMS_WAITLIST_MAIL = {
-  nl: {
-    subject: 'Je staat op de wachtlijst van ThermoClinics',
-    hello: 'Hoi {name},',
-    helloAnon: 'Hoi,',
-    body: 'Bedankt voor je aanmelding. Je staat op de wachtlijst en hoort het als eerste '
-      + 'zodra er nieuwe open ThermoClinics gepland staan.',
-    location: 'Je voorkeurslocatie: {location}',
-    agenda: 'De datums die al gepland staan vind je op https://thermoclinics.nl/#data',
-    reply: 'Heb je een vraag, of wil je van de wachtlijst af? Beantwoord dan gewoon deze mail.',
-    bye: 'Sportieve groet,\nThermoClinics',
+// Texts of the confirmation emails. {name}, {location}, {club} and {count} are filled in;
+// a details line is left out when its value is empty or doesn't look plain.
+const WEBFORMS_CONFIRM_MAIL = {
+  groep: {
+    nl: {
+      subject: 'Je aanvraag voor een groepsclinic',
+      hello: 'Hoi {name},',
+      helloAnon: 'Hoi,',
+      body: 'Bedankt voor je aanvraag voor een ThermoClinic voor je groep. We nemen binnen een paar '
+        + 'werkdagen contact met je op om datum, tijd en locatie af te stemmen.',
+      details: ['Club of organisatie: {club}', 'Aantal deelnemers: {count}'],
+      reply: 'Wil je alvast iets aanvullen, zoals een voorkeursdatum of plek? Beantwoord dan deze mail.',
+      bye: 'Sportieve groet,\nThermoClinics',
+    },
+    en: {
+      subject: 'Your group clinic request',
+      hello: 'Hi {name},',
+      helloAnon: 'Hi,',
+      body: 'Thanks for requesting a ThermoClinic for your group. We\'ll get in touch within a few '
+        + 'working days to agree on a date, time and location.',
+      details: ['Club or organisation: {club}', 'Number of participants: {count}'],
+      reply: 'Anything to add, such as a preferred date or place? Just reply to this email.',
+      bye: 'Kind regards,\nThermoClinics',
+    },
+    fr: {
+      subject: 'Ta demande de clinic de groupe',
+      hello: 'Bonjour {name},',
+      helloAnon: 'Bonjour,',
+      body: 'Merci pour ta demande de ThermoClinic pour ton groupe. Nous te contacterons d\'ici '
+        + 'quelques jours ouvrables pour convenir d\'une date, d\'un horaire et d\'un lieu.',
+      details: ['Club ou organisation : {club}', 'Nombre de participants : {count}'],
+      reply: 'Tu veux ajouter quelque chose, comme une date ou un lieu préféré ? Réponds simplement à cet e-mail.',
+      bye: 'Sportivement,\nThermoClinics',
+    },
   },
-  en: {
-    subject: 'You\'re on the ThermoClinics waiting list',
-    hello: 'Hi {name},',
-    helloAnon: 'Hi,',
-    body: 'Thanks for signing up. You\'re on the waiting list and will be the first to hear '
-      + 'when new open ThermoClinics are scheduled.',
-    location: 'Your preferred location: {location}',
-    agenda: 'Dates that are already scheduled are on https://thermoclinics.nl/en/#data',
-    reply: 'Any questions, or want to be taken off the list? Just reply to this email.',
-    bye: 'Kind regards,\nThermoClinics',
-  },
-  fr: {
-    subject: 'Tu es sur la liste d\'attente de ThermoClinics',
-    hello: 'Bonjour {name},',
-    helloAnon: 'Bonjour,',
-    body: 'Merci pour ton inscription. Tu es sur la liste d\'attente et nous te préviendrons '
-      + 'en priorité dès que de nouvelles ThermoClinics ouvertes seront programmées.',
-    location: 'Ton lieu préféré : {location}',
-    agenda: 'Les dates déjà programmées sont sur https://thermoclinics.nl/fr/#data',
-    reply: 'Une question, ou tu veux être retiré(e) de la liste ? Réponds simplement à cet e-mail.',
-    bye: 'Sportivement,\nThermoClinics',
+  wachtlijst: {
+    nl: {
+      subject: 'Je staat op de wachtlijst van ThermoClinics',
+      hello: 'Hoi {name},',
+      helloAnon: 'Hoi,',
+      body: 'Bedankt voor je aanmelding. Je staat op de wachtlijst en hoort het als eerste '
+        + 'zodra er nieuwe open ThermoClinics gepland staan.',
+      details: ['Je voorkeurslocatie: {location}'],
+      agenda: 'De datums die al gepland staan vind je op https://thermoclinics.nl/#data',
+      reply: 'Heb je een vraag, of wil je van de wachtlijst af? Beantwoord dan gewoon deze mail.',
+      bye: 'Sportieve groet,\nThermoClinics',
+    },
+    en: {
+      subject: 'You\'re on the ThermoClinics waiting list',
+      hello: 'Hi {name},',
+      helloAnon: 'Hi,',
+      body: 'Thanks for signing up. You\'re on the waiting list and will be the first to hear '
+        + 'when new open ThermoClinics are scheduled.',
+      details: ['Your preferred location: {location}'],
+      agenda: 'Dates that are already scheduled are on https://thermoclinics.nl/en/#data',
+      reply: 'Any questions, or want to be taken off the list? Just reply to this email.',
+      bye: 'Kind regards,\nThermoClinics',
+    },
+    fr: {
+      subject: 'Tu es sur la liste d\'attente de ThermoClinics',
+      hello: 'Bonjour {name},',
+      helloAnon: 'Bonjour,',
+      body: 'Merci pour ton inscription. Tu es sur la liste d\'attente et nous te préviendrons '
+        + 'en priorité dès que de nouvelles ThermoClinics ouvertes seront programmées.',
+      details: ['Ton lieu préféré : {location}'],
+      agenda: 'Les dates déjà programmées sont sur https://thermoclinics.nl/fr/#data',
+      reply: 'Une question, ou tu veux être retiré(e) de la liste ? Réponds simplement à cet e-mail.',
+      bye: 'Sportivement,\nThermoClinics',
+    },
   },
 };
 
@@ -150,8 +186,8 @@ function doPost(e) {
     }
   }
 
-  if (p.type === 'wachtlijst' && WEBFORMS_WAITLIST_CONFIRM) {
-    webformsSendWaitlistConfirmation(email, name, location, lang);
+  if (WEBFORMS_CONFIRM[p.type]) {
+    webformsSendConfirmation(p.type, email, lang, { name, location, club, count });
   }
 
   logMessage(`WebForms: ${form.tab} + ${email}`);
@@ -164,10 +200,10 @@ function doGet() {
   return ContentService.createTextOutput('ThermoClinics formulieren: actief.');
 }
 
-// Confirmation to the visitor. Name and location are only repeated in the email when they
-// look like a plain name or place, so the form can't be used to send links or other text
-// from our address.
-function webformsSendWaitlistConfirmation(email, name, location, lang) {
+// Confirmation to the visitor. Values are only repeated in the email when they look like a
+// plain name, place or number (no dots, slashes or @), so the form can't be used to send
+// links or other text from our address.
+function webformsSendConfirmation(type, email, lang, values) {
   try {
     const cache = CacheService.getScriptCache();
     const dayKey = 'webforms:confirm:' + Utilities.formatDate(new Date(), 'Europe/Amsterdam', 'yyyyMMdd');
@@ -178,20 +214,31 @@ function webformsSendWaitlistConfirmation(email, name, location, lang) {
     }
     cache.put(dayKey, String(sent + 1), 6 * 60 * 60);
 
-    const m = WEBFORMS_WAITLIST_MAIL[lang] || WEBFORMS_WAITLIST_MAIL.nl;
-    const plain = /^[\p{L}][\p{L} .'’-]{0,59}$/u;
-    const firstName = plain.test(name) ? name.split(' ')[0] : '';
+    const texts = WEBFORMS_CONFIRM_MAIL[type];
+    const m = texts[lang] || texts.nl;
+    const plain = /^[\p{L}\p{N}][\p{L}\p{N} &'’()?~,+\-]{0,59}$/u;
+    const safe = {};
+    Object.keys(values).forEach(k => { safe[k] = plain.test(values[k]) ? values[k] : ''; });
+    const firstName = /\p{L}/u.test(safe.name) ? safe.name.split(' ')[0] : '';
+
     const lines = [firstName ? m.hello.replace('{name}', firstName) : m.helloAnon, '', m.body];
-    if (location && plain.test(location)) lines.push('', m.location.replace('{location}', location));
-    lines.push('', m.agenda, '', m.reply, '', m.bye);
+    const details = m.details
+      .map(line => {
+        const k = (line.match(/\{(\w+)\}/) || [])[1];
+        return safe[k] ? line.replace('{' + k + '}', safe[k]) : '';
+      })
+      .filter(Boolean);
+    if (details.length) lines.push('', ...details);
+    if (m.agenda) lines.push('', m.agenda);
+    lines.push('', m.reply, '', m.bye);
 
     const options = { name: FALLBACK_EMAIL_SENDER_NAME };
     if (GmailApp.getAliases().includes(EMAIL_SENDER_ALIAS)) options.from = EMAIL_SENDER_ALIAS;
     else options.replyTo = EMAIL_SENDER_ALIAS;
     GmailApp.sendEmail(email, m.subject, lines.join('\n'), options);
   } catch (err) {
-    // The signup is already in the Sheet; a failed confirmation must not bother the visitor.
-    logMessage(`WebForms WAARSCHUWING: bevestiging wachtlijst (${email}) niet verstuurd: ${err}`);
+    // The submission is already in the Sheet; a failed confirmation must not bother the visitor.
+    logMessage(`WebForms WAARSCHUWING: bevestiging ${type} (${email}) niet verstuurd: ${err}`);
   }
 }
 

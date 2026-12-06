@@ -10,7 +10,7 @@ The website has two forms of its own:
 `WebForms.js` in this folder receives these submissions and adds them to the central Sheet,
 in the tabs **Wachtlijst** and **Groepsaanvragen**. For each group request,
 info@thermoclinics.nl gets an email (sent from the info@ alias when available); replying to
-it goes straight to the requester. Everyone who joins the waiting list gets a short
+it goes straight to the requester. Everyone who submits either form gets a short
 confirmation email in the language of the page (Dutch, English or French), from the same
 address; replies to it land in the info@ inbox. Every submission is also written to the project's log
 document.
@@ -68,17 +68,22 @@ deployments → pencil icon → Version: New version → Deploy** in the editor.
 same; nothing needs to change on the website. Changes to the rest of the project (triggers,
 menu) don't affect the web app, and vice versa.
 
-## Waiting list confirmation email
+## Confirmation emails
 
-The texts are in `WEBFORMS_WAITLIST_MAIL` at the top of `WebForms.js`; change them there and
-redeploy (see above). Set `WEBFORMS_WAITLIST_CONFIRM` to `false` to stop sending them.
+The texts are in `WEBFORMS_CONFIRM_MAIL` at the top of `WebForms.js`, per form and language;
+change them there and redeploy (see above). In `WEBFORMS_CONFIRM`, set a form to `false` to
+stop sending its confirmation.
 
-- The email greets the visitor by first name and repeats the preferred location, but only
-  when these look like a plain name or place. Anything else (links, odd characters) is left
-  out, so nobody can use the form to send their own text from our address.
-- At most `WEBFORMS_CONFIRM_DAILY_MAX` (100) confirmations go out per day. Signups beyond
+- The email greets the visitor by first name and repeats what they filled in (preferred
+  location, or club and number of participants), but only values that look like a plain
+  name, place or number. Anything with a dot, slash or @ (links, addresses) is left out, so
+  nobody can use the forms to send their own text from our address. A club name such as
+  "St. Jansloop" is therefore not repeated in the email; it is still stored in full in the
+  Sheet and shown in the notification to info@.
+- At most `WEBFORMS_CONFIRM_DAILY_MAX` (100) confirmations go out per day, both forms
+  together. Signups beyond
   that are still stored, just without an email, and the log notes it.
-- The email says that people can reply to be taken off the list. Removing them is manual:
+- The waiting list email says that people can reply to be taken off the list. Removing them is manual:
   delete their row in the Wachtlijst tab.
 
 ## Privacy
