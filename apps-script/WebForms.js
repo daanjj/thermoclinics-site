@@ -54,6 +54,7 @@ const WEBFORMS_CONFIRM_MAIL = {
         + 'werkdagen contact met je op om datum, tijd en locatie af te stemmen.',
       details: ['Club of organisatie: {club}', 'Aantal deelnemers: {count}', 'Voorkeurslocatie: {location}'],
       reply: 'Wil je alvast iets aanvullen, zoals een voorkeursdatum of plek? Beantwoord dan deze mail.',
+      replyWithLocation: 'Wil je alvast iets aanvullen, zoals een voorkeursdatum? Beantwoord dan deze mail.',
       bye: 'Sportieve groet,\nThermoClinics',
     },
     en: {
@@ -64,6 +65,7 @@ const WEBFORMS_CONFIRM_MAIL = {
         + 'working days to agree on a date, time and location.',
       details: ['Club or organisation: {club}', 'Number of participants: {count}', 'Preferred location: {location}'],
       reply: 'Anything to add, such as a preferred date or place? Just reply to this email.',
+      replyWithLocation: 'Anything to add, such as a preferred date? Just reply to this email.',
       bye: 'Kind regards,\nThermoClinics',
     },
     fr: {
@@ -74,6 +76,7 @@ const WEBFORMS_CONFIRM_MAIL = {
         + 'quelques jours ouvrables pour convenir d\'une date, d\'un horaire et d\'un lieu.',
       details: ['Club ou organisation : {club}', 'Nombre de participants : {count}', 'Lieu préféré : {location}'],
       reply: 'Tu veux ajouter quelque chose, comme une date ou un lieu préféré ? Réponds simplement à cet e-mail.',
+      replyWithLocation: 'Tu veux ajouter quelque chose, comme une date préférée ? Réponds simplement à cet e-mail.',
       bye: 'Sportivement,\nThermoClinics',
     },
   },
@@ -239,7 +242,9 @@ function webformsSendConfirmation(type, email, lang, values) {
       .filter(Boolean);
     if (details.length) lines.push('', ...details);
     if (m.agenda) lines.push('', m.agenda);
-    lines.push('', m.reply, '', m.bye);
+    // Don't ask for a preferred place when one was already given.
+    const reply = (values.location && m.replyWithLocation) || m.reply;
+    lines.push('', reply, '', m.bye);
 
     const options = { name: FALLBACK_EMAIL_SENDER_NAME };
     if (GmailApp.getAliases().includes(EMAIL_SENDER_ALIAS)) options.from = EMAIL_SENDER_ALIAS;
