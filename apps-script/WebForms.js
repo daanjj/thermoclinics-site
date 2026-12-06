@@ -187,7 +187,7 @@ function doPost(e) {
         'Nieuwe aanvraag via de website:\n\n'
           + 'Naam: ' + name + '\n'
           + 'E-mail: ' + email + '\n'
-          + 'Telefoon: ' + (phone || '-') + '\n'
+          + 'Telefoonnummer: ' + (phone || '-') + '\n'
           + 'Club of organisatie: ' + (club || '-') + '\n'
           + 'Aantal deelnemers: ' + (count || '-') + '\n'
           + 'Voorkeurslocatie: ' + (location || '-') + '\n'
