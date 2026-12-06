@@ -1,3 +1,10 @@
+/* TIJDELIJK: drie voorstellen voor de witte knop (btn-ghost), te bekijken met
+   ?knop=1, ?knop=2 of ?knop=3 achter de url. Weghalen zodra er een gekozen is. */
+(function(){
+  const k = new URLSearchParams(location.search).get('knop');
+  if(['1','2','3'].includes(k)) document.documentElement.classList.add('knop-' + k);
+})();
+
 /* ============================================================
    Taalafhankelijke teksten (i18n)
    De pagina kiest de set op basis van <html lang="..">.
