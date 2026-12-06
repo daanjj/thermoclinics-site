@@ -84,7 +84,11 @@ async function loadClinics(){
         + '<div class="edate">' + when + '</div>'
         + '<div class="etitle">' + (loc ? esc(loc) : 'ThermoClinic') + '</div>'
         + seatLine
-        + '<div class="ebtn"><a href="' + esc(link) + '" target="_blank" rel="noopener">' + t.signUp + '</a></div>'
+        + '<div class="ebtn"><a href="' + esc(link) + '" target="_blank" rel="noopener"'
+        // Umami-klikevent: telt hoe vaak iemand vanuit de agenda naar het formulier gaat.
+        + ' data-umami-event="signup_click" data-umami-event-button="agenda"'
+        + ' data-umami-event-clinic="' + esc(date + (loc ? ' ' + loc : '')).replace(/"/g, '&quot;') + '">'
+        + t.signUp + '</a></div>'
         + '</div>';
     }).join('');
   }catch(err){
