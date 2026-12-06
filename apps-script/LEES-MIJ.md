@@ -29,13 +29,21 @@ repository haalt het dan weer weg.
 
 1. Kopieer `WebForms.js` naar de hoofdmap van de ThermoClinicEventsAdmin-repository,
    commit het en doe `clasp push` (zoals bij elke wijziging).
-2. Open de centrale Sheet → **Extensies → Apps Script**, ingelogd als
-   joost@thermoclinics.nl (het account met de info@-alias).
+2. Open de centrale Sheet → **Extensies → Apps Script**, met een account dat de Sheet mag
+   bewerken (bijvoorbeeld daan@hittebewustsporten.nl of joost@thermoclinics.nl). De web-app
+   draait daarna als dat account:
+   - De rijen in de Sheet worden door dat account toegevoegd.
+   - De melding bij een groepsaanvraag gaat vanaf info@thermoclinics.nl als dat account die
+     alias heeft (zoals joost@), anders vanaf het eigen adres. Werken doet het in beide gevallen.
+   - Wordt dat account ooit opgeheven, maak de implementatie dan opnieuw aan met een ander account.
 3. Klik rechtsboven op **Implementeren → Nieuwe implementatie**. Kies bij "Type" (tandwiel)
    **Web-app** en vul in:
    - Beschrijving: `Website-formulieren`
    - Uitvoeren als: **Ik**
    - Wie heeft toegang: **Iedereen**
+   Staat "Iedereen" er niet bij, dan heeft de Workspace-beheerder web-apps beperkt tot het
+   eigen domein. Websitebezoekers zijn niet ingelogd, dus dan moet dat in de Google
+   Workspace-beheerconsole worden toegestaan.
 4. Klik op **Implementeren**. Vraagt Google om toegang, klik dan op **Toegang verlenen** en
    kies het account. Bij "Google heeft deze app niet geverifieerd": **Geavanceerd → Ga naar
    (naam van het project) → Toestaan**. Dat is normaal bij een eigen script.
